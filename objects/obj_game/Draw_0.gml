@@ -167,8 +167,16 @@ case "stat":
     draw_hearts(80, 94, happy, 2);
     draw_sprite_ext(spr_icons, 1, 50, 114, 2, 2, 0, c_white, 1);
     draw_hearts(80, 118, energy, 2);
-    draw_px_text("AGE " + string(age), 50, 142, 2, make_color_rgb(52, 50, 60));
-    draw_px_text("WT " + string(weight) + "KG", 50, 156, 2, make_color_rgb(52, 50, 60));
+    draw_px_text("AGE " + string(age), 50, 150, 2, make_color_rgb(52, 50, 60));
+    draw_px_text("WT " + string(weight) + "KG", 50, 168, 2, make_color_rgb(52, 50, 60));
+    // x10 toggle badge, bottom-right corner of the stat screen
+    if (speed_x10) {
+        draw_set_color(make_color_rgb(52, 50, 60));
+        draw_roundrect_ext(148, 164, 192, 180, 4, 4, false);
+        draw_px_text("X10", 154, 168, 2, make_color_rgb(206, 214, 150));
+    } else {
+        draw_px_text("X10", 154, 168, 2, make_color_rgb(52, 50, 60));
+    }
     break;
 }
 
@@ -192,17 +200,6 @@ if (asleep && !dead) {
     draw_set_alpha(1);
     draw_px_text("Z", PET_X + 30, 90 - ((t div 25) mod 3) * 5, 2,
                  make_color_rgb(140, 140, 170));
-}
-
-// ================= x10 badge (shell, bottom right) =================
-if (speed_x10) {
-    draw_set_color(make_color_rgb(52, 50, 60));
-    draw_roundrect_ext(158, 203, 198, 219, 5, 5, false);
-    draw_px_text("X10", 164, 206, 2, make_color_rgb(250, 210, 80));
-} else {
-    draw_set_alpha(0.45);
-    draw_px_text("X10", 164, 206, 2, make_color_rgb(120, 116, 132));
-    draw_set_alpha(1);
 }
 
 // ================= physical buttons =================
