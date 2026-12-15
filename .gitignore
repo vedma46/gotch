@@ -1,0 +1,6 @@
+﻿*.yyz
+*.zip
+options/extensions/
+Thumbs.db
+.DS_Store
+tools/__pycache__/
