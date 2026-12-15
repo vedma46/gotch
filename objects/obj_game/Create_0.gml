@@ -28,15 +28,16 @@ busy   = 0;          // >0 = animation playing, input locked
 anim   = "";         // "eat" | "flush" | "med" | "happy" | "sad"
 feed_i = 0;          // 0 meal / 1 snack
 
-// ball-catch game: A/B move the pup between 3 lanes to catch the falling ball
-g_dog   = 1;         // pup lane 0..2
-g_ball  = 0;         // ball lane 0..2
-g_by    = 0;         // ball fall progress (px)
-g_round = 0;         // ball number, 5 per game
-g_score = 0;         // caught count
-g_phase = 0;         // 0 falling, 1 land flash, 2 final result
-g_t     = 0;
-g_win   = false;
+// ball-catch game: A/B move the pup between 3 lanes, catch the falling balls
+g_dog    = 1;        // pup lane 0..2
+g_score  = 0;        // caught count (of 3 balls)
+g_phase  = 0;        // 0 playing, 2 final result
+g_t      = 0;
+b_y      = [0, 0, 0];        // fall progress per ball
+b_t      = [0, 0, 0];        // step counter per ball (pixel-stepped fall)
+b_st     = [0, 0, 0];        // 0 waiting, 1 falling, 2 caught, 3 missed
+b_delay  = [0, 70, 140];     // staggered start (shuffled on game start)
+mouth_t  = 0;                // >0 = caught ball shown in the pup's mouth
 
 // ---- timers (frames @60fps) ----
 t        = 0;   // global anim clock

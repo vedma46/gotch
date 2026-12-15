@@ -1,4 +1,4 @@
-#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZDX"
+#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZDXY"
 
 // draw pixel text (spr_font is white -> tinted by _col). returns width drawn.
 function draw_px_text(_str, _x, _y, _s, _col) {

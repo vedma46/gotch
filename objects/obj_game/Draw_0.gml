@@ -133,21 +133,29 @@ case "food":
 
 case "game":
     // score pips on top
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 3; i++) {
         draw_set_alpha(i < g_score ? 1 : 0.25);
-        draw_sprite_ext(spr_ball, 0, 68 + i * 22, 50, 2, 2, 0, c_white, 1);
+        draw_sprite_ext(spr_ball, 0, 96 + i * 22, 50, 2, 2, 0, c_white, 1);
     }
     draw_set_alpha(1);
 
-    var lanes = [66, 120, 174];
+    var lanes = [80, 120, 160];                        // kept away from the LCD edges
     var _dy2 = PET_Y - 16 * gs + bounce;
-    if (g_phase == 1) fr = g_win ? 2 : 4;
+    if (mouth_t > 0) fr = 2;
     draw_sprite_ext(spr_dog, fr, lanes[g_dog] - 8 * gs, _dy2, gs, gs, 0, c_white, 1);
 
-    if (g_phase == 0) {                                // falling ball
-        draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 54 + g_by, 2, 2, 0, c_white, 1);
+    // caught ball held in the mouth for a moment
+    if (mouth_t > 0)
+        draw_sprite_ext(spr_ball, 0, lanes[g_dog] + 2 * gs - 8,
+                        _dy2 + 8.5 * gs - 8, 2, 2, 0, c_white, 1);
+
+    if (g_phase == 0) {                                // falling balls
+        for (var i = 0; i < 3; i++)
+            if (b_st[i] == 1)
+                draw_sprite_ext(spr_ball, 0, lanes[i] - 8, 54 + b_y[i],
+                                2, 2, 0, c_white, 1);
     } else if (g_phase == 2) {                         // final result
-        draw_px_text(g_score >= 3 ? "WIN" : "TRY", PET_X - 18, 92, 2,
+        draw_px_text(g_score >= 2 ? "WIN" : "TRY", PET_X - 18, 92, 2,
                      make_color_rgb(52, 50, 60));
     }
     break;
@@ -161,7 +169,6 @@ case "stat":
     draw_hearts(80, 118, energy, 2);
     draw_px_text("AGE " + string(age), 50, 142, 2, make_color_rgb(52, 50, 60));
     draw_px_text("WT " + string(weight) + "KG", 50, 156, 2, make_color_rgb(52, 50, 60));
-    draw_px_text(speed_x10 ? "X10 ON" : "X10 OFF", 50, 170, 2, make_color_rgb(52, 50, 60));
     break;
 }
 
@@ -185,6 +192,17 @@ if (asleep && !dead) {
     draw_set_alpha(1);
     draw_px_text("Z", PET_X + 30, 90 - ((t div 25) mod 3) * 5, 2,
                  make_color_rgb(140, 140, 170));
+}
+
+// ================= x10 badge (shell, bottom right) =================
+if (speed_x10) {
+    draw_set_color(make_color_rgb(52, 50, 60));
+    draw_roundrect_ext(158, 203, 198, 219, 5, 5, false);
+    draw_px_text("X10", 164, 206, 2, make_color_rgb(250, 210, 80));
+} else {
+    draw_set_alpha(0.45);
+    draw_px_text("X10", 164, 206, 2, make_color_rgb(120, 116, 132));
+    draw_set_alpha(1);
 }
 
 // ================= physical buttons =================

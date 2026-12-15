@@ -103,8 +103,9 @@ case "main":
             if (sick) { anim = "sad"; busy = 40; audio_play_sound(snd_sad, 1, false); }
             else {
                 state = "game"; g_phase = 0; g_t = 0;
-                g_dog = 1; g_ball = irandom(2); g_by = 0;
-                g_round = 0; g_score = 0; g_win = false;
+                g_dog = 1; g_score = 0; mouth_t = 0;
+                b_y = [0, 0, 0]; b_t = [0, 0, 0]; b_st = [0, 0, 0];
+                b_delay = array_shuffle([0, 70, 140]);
                 audio_play_sound(snd_confirm, 1, false);
             }
             break;
@@ -161,28 +162,28 @@ case "food":
     break;
 
 case "game":
-    g_t += sp;                                       // ball speed stays 1x (catchable)
+    g_t += sp;
+    mouth_t = max(0, mouth_t - 1);
     if (_c) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
     switch (g_phase) {
-    case 0:                                          // ball falling — steer the pup
+    case 0:                                          // steer the pup under the balls
         if (_a) { g_dog = (g_dog + 2) mod 3; audio_play_sound(snd_move, 1, false); }
         if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
-        if (g_t mod 5 == 0) g_by += 2;               // stepped pixel fall, ~4 s
-        if (g_by >= 96) {                            // ball reaches the floor
-            g_phase = 1; g_t = 0;
-            if (g_dog == g_ball) { g_score++; g_win = true;
-                                   audio_play_sound(snd_happy, 1, false); }
-            else { g_win = false; audio_play_sound(snd_sad, 1, false); }
+        var done = true;
+        for (var i = 0; i < 3; i++) {
+            if (b_st[i] == 0 && g_t >= b_delay[i]) b_st[i] = 1;
+            if (b_st[i] != 1) continue;
+            done = false;
+            b_t[i]++;
+            if (b_t[i] mod 4 == 0) b_y[i] += 2;      // stepped pixel fall, ~3.2 s
+            if (b_y[i] >= 96) {                      // ball reaches the floor
+                if (g_dog == i) {
+                    b_st[i] = 2; g_score++; mouth_t = 25;
+                    audio_play_sound(snd_happy, 1, false);
+                } else { b_st[i] = 3; audio_play_sound(snd_sad, 1, false); }
+            }
         }
-        break;
-    case 1:                                          // catch/miss flash, next ball
-        if (g_t >= 35) {
-            g_t = 0; g_round++;
-            if (g_round >= 5) {
-                g_phase = 2; g_t = 0;
-                if (g_score >= 3) happy = min(4, happy + 1);
-            } else { g_phase = 0; g_ball = irandom(2); g_by = 0; }
-        }
+        if (done) { g_phase = 2; g_t = 0; if (g_score >= 2) happy = min(4, happy + 1); }
         break;
     case 2:                                          // final score, back to main
         if (g_t >= 80) { state = "main"; }
