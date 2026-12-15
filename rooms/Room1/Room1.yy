@@ -7,7 +7,7 @@
     "inheritLayers": false,
     "instanceCreationOrder": [
         {
-            "name": "inst_5b3e22ee11ec",
+            "name": "inst_5cd13dc595e2",
             "path": "rooms/Room1/Room1.yy"
         }
     ],
@@ -29,7 +29,7 @@
             "instances": [
                 {
                     "$GMRInstance": "v4",
-                    "%Name": "inst_5b3e22ee11ec",
+                    "%Name": "inst_5cd13dc595e2",
                     "colour": 4294967295,
                     "frozen": false,
                     "hasCreationCode": false,
@@ -40,7 +40,7 @@
                     "inheritedItemId": null,
                     "inheritItemSettings": false,
                     "isDnd": false,
-                    "name": "inst_5b3e22ee11ec",
+                    "name": "inst_5cd13dc595e2",
                     "objectId": {
                         "name": "obj_game",
                         "path": "objects/obj_game/obj_game.yy"
@@ -116,7 +116,7 @@
         "Height": 280,
         "inheritRoomSettings": false,
         "persistent": false,
-        "Width": 256
+        "Width": 240
     },
     "sequenceId": null,
     "views": [
@@ -130,8 +130,8 @@
             "vborder": 32,
             "visible": true,
             "vspeed": -1,
-            "wport": 768,
-            "wview": 256,
+            "wport": 720,
+            "wview": 240,
             "xport": 0,
             "xview": 0,
             "yport": 0,

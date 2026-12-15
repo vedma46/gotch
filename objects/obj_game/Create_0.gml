@@ -48,11 +48,6 @@ z_t      = 0;   // snore offset
 // button press flash
 btn_a = 0; btn_b = 0; btn_c = 0;
 
-// side winding crank (acts like button A)
-CRANK_X = 246; CRANK_Y = 118; CRANK_R = 10;
-crank_t = 0;         // spin timer
-crank_rot = 0;       // current rib angle
-
 audio_play_sound(snd_bgm, 1, true);   // chill bgm loop
 
 needs_attention = false;

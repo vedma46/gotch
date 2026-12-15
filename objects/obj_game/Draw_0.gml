@@ -199,23 +199,3 @@ draw_set_color(make_color_rgb(170, 166, 158));
 for (var sx = 0; sx < 3; sx++)
     for (var sy = 0; sy < 2; sy++)
         draw_circle(206 + sx * 6, 234 + sy * 6, 2, false);
-
-// ================= winding crank (right edge) =================
-// stem into the shell
-draw_set_color(make_color_rgb(140, 136, 128));
-draw_rectangle(226, CRANK_Y - 4, CRANK_X + 2, CRANK_Y + 4, false);
-// crown body
-draw_set_color(make_color_rgb(188, 182, 168));
-draw_circle(CRANK_X, CRANK_Y, CRANK_R, false);
-draw_set_color(make_color_rgb(112, 108, 98));
-draw_circle(CRANK_X, CRANK_Y, CRANK_R, true);
-// ribs (spin while cranked)
-draw_set_color(make_color_rgb(130, 125, 115));
-for (var ri = 0; ri < 8; ri++) {
-    var ra = crank_rot + ri * (pi / 4);
-    draw_line_width(CRANK_X + cos(ra) * 3, CRANK_Y - sin(ra) * 3,
-                    CRANK_X + cos(ra) * (CRANK_R - 1.5),
-                    CRANK_Y - sin(ra) * (CRANK_R - 1.5), 2);
-}
-draw_set_color(make_color_rgb(96, 92, 84));
-draw_circle(CRANK_X, CRANK_Y, 2.5, false);

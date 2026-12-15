@@ -180,25 +180,6 @@ def synth_noise(path, dur, vol=0.25):
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
     w.writeframes(bytes(out)); w.close()
 
-def synth_ratchet(path):
-    """Two quick metal ratchet teeth (watch-crown click)."""
-    out = bytearray()
-    for click in range(2):
-        n = int(RATE * 0.035)
-        ph = 0.0
-        for i in range(n):
-            tt = i / RATE
-            f = 1400 * (450 / 1400) ** (tt / 0.025)
-            ph += f / RATE
-            p = ph % 1.0
-            v = 4.0 * abs(p - 0.5) - 1.0          # triangle
-            g = 0.4 * (0.001 / 0.4) ** (tt / 0.03)
-            out += struct.pack("<h", int(v * g * 32767))
-        out += b"\x00\x00" * int(RATE * 0.02)     # tiny gap between teeth
-    w = wave.open(path, "wb")
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
-    w.writeframes(bytes(out)); w.close()
-
 def synth_bgm(path):
     """Port of the gg cloud-rap loop: 72 BPM, 32 sixteenth steps, F# minor.
     Lead square + sine bells + triangle 808 + noise kick/clap/hats."""
@@ -775,7 +756,6 @@ def main():
     make_sound("snd_sleep",  lambda p: synth(p, [(880, 0.15), (660, 0.25)]))
     make_sound("snd_death",  lambda p: synth(p, [(880, 0.15), (660, 0.15), (440, 0.15), (220, 0.5)]))
     make_sound("snd_born",   lambda p: synth(p, [(660, 0.08), (880, 0.08), (1100, 0.08), (1320, 0.16)]))
-    make_sound("snd_ratchet", synth_ratchet)
     make_sound("snd_bgm",     synth_bgm)
 
     write_object()
@@ -808,7 +788,6 @@ RESOURCES = [
     ("snd_sleep", "sounds/snd_sleep/snd_sleep.yy"),
     ("snd_death", "sounds/snd_death/snd_death.yy"),
     ("snd_born", "sounds/snd_born/snd_born.yy"),
-    ("snd_ratchet", "sounds/snd_ratchet/snd_ratchet.yy"),
     ("snd_bgm", "sounds/snd_bgm/snd_bgm.yy"),
     ("scr_ui", "scripts/scr_ui/scr_ui.yy"),
     ("obj_game", "objects/obj_game/obj_game.yy"),
@@ -935,9 +914,9 @@ def write_room():
             "PhysicsWorldPixToMetres": 0.1},
         "resourceType": "GMRoom", "resourceVersion": "2.0",
         "roomSettings": {"Height": 280, "inheritRoomSettings": False,
-                         "persistent": False, "Width": 256},
+                         "persistent": False, "Width": 240},
         "sequenceId": None,
-        "views": [_view(256, 280, 768, 840, True)] + [_view() for _ in range(7)],
+        "views": [_view(240, 280, 720, 840, True)] + [_view() for _ in range(7)],
         "viewSettings": {"clearDisplayBuffer": True, "clearViewBackground": False,
                          "enableViews": True, "inheritViewSettings": False},
         "volume": 1.0}

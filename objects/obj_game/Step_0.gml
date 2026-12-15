@@ -2,8 +2,6 @@ t++;
 btn_a = max(0, btn_a - 1);
 btn_b = max(0, btn_b - 1);
 btn_c = max(0, btn_c - 1);
-crank_t = max(0, crank_t - 1);
-if (crank_t > 0) crank_rot += 0.4;
 
 // ---------------- input ----------------
 var _a = keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_left)
@@ -18,10 +16,6 @@ if (mouse_check_button_pressed(mb_left)) {
     if (point_in_circle(mouse_x, mouse_y,  60, BTN_Y, BTN_R + 4)) { _a = true; btn_a = 10; }
     if (point_in_circle(mouse_x, mouse_y, 120, BTN_Y, BTN_R + 4)) { _b = true; btn_b = 10; }
     if (point_in_circle(mouse_x, mouse_y, 180, BTN_Y, BTN_R + 4)) { _c = true; btn_c = 10; }
-    if (point_in_circle(mouse_x, mouse_y, CRANK_X, CRANK_Y, CRANK_R + 4)) {
-        _a = true; crank_t = 12;
-        audio_play_sound(snd_ratchet, 1, false);
-    }
 }
 
 // ---------------- dead -> rebirth ----------------
