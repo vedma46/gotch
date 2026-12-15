@@ -22,7 +22,7 @@ function draw_px_text_slanted(_str, _x, _y, _s, _col, _sk) {
         var idx = string_pos(ch, FCHARS) - 1;
         if (idx < 0) { ox += 3 * _s; continue; }
         for (var r = 0; r < 7; r++) {
-            var sh = _sk * (6 - r) / 6;
+            var sh = round(_sk * (6 - r) / 6);
             draw_sprite_part_ext(spr_font, idx, 0, r, 4, 1,
                 ox + sh, _y + r * _s, _s, _s, _col, 1);
         }

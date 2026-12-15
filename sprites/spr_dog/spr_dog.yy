@@ -14,71 +14,71 @@
     "frames": [
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "5e7844a5-0db6-4f3e-8936-82b60ac25de4",
-            "name": "5e7844a5-0db6-4f3e-8936-82b60ac25de4",
+            "%Name": "18c2ae82-b938-40d1-9a13-c718bd2ddb64",
+            "name": "18c2ae82-b938-40d1-9a13-c718bd2ddb64",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "375b5423-1244-4a10-96bd-76c317f4e357",
-            "name": "375b5423-1244-4a10-96bd-76c317f4e357",
+            "%Name": "7ffb8353-3da2-4d19-b762-7d8871ff1ce3",
+            "name": "7ffb8353-3da2-4d19-b762-7d8871ff1ce3",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "c27c4a6a-895d-4aa2-8094-270e74855886",
-            "name": "c27c4a6a-895d-4aa2-8094-270e74855886",
+            "%Name": "1a6096da-8c0a-4e2b-a1e9-f60e0fd79dde",
+            "name": "1a6096da-8c0a-4e2b-a1e9-f60e0fd79dde",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "f0948969-b2e7-44d5-8f09-9167584dd18c",
-            "name": "f0948969-b2e7-44d5-8f09-9167584dd18c",
+            "%Name": "d5ed68e0-937e-465f-92a6-81adb2e05cba",
+            "name": "d5ed68e0-937e-465f-92a6-81adb2e05cba",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "7146c767-30e2-44cb-b478-71073d3361ac",
-            "name": "7146c767-30e2-44cb-b478-71073d3361ac",
+            "%Name": "3abbcf95-0c43-456d-a51a-eadbdd8ca68f",
+            "name": "3abbcf95-0c43-456d-a51a-eadbdd8ca68f",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "ef572d1c-3083-474d-b440-8690d25be96a",
-            "name": "ef572d1c-3083-474d-b440-8690d25be96a",
+            "%Name": "58cb14ee-7831-4081-881d-2e98246cad61",
+            "name": "58cb14ee-7831-4081-881d-2e98246cad61",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "b948a0db-cb90-4488-8e71-cffa34203c45",
-            "name": "b948a0db-cb90-4488-8e71-cffa34203c45",
+            "%Name": "3bcb7358-3177-4197-bc56-6f8811e8569a",
+            "name": "3bcb7358-3177-4197-bc56-6f8811e8569a",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "9330acd7-c4f6-44b9-b03c-6de30c80cb59",
-            "name": "9330acd7-c4f6-44b9-b03c-6de30c80cb59",
+            "%Name": "3afe4b98-7f0d-42a0-924f-9f7dd7d92d42",
+            "name": "3afe4b98-7f0d-42a0-924f-9f7dd7d92d42",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "b79404cb-38e5-49e3-b3a0-b334b79749ef",
-            "name": "b79404cb-38e5-49e3-b3a0-b334b79749ef",
+            "%Name": "64100c4f-fb1c-4336-880d-53849de3e43a",
+            "name": "64100c4f-fb1c-4336-880d-53849de3e43a",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "9aa48f1e-20e5-447c-b885-e3f08e8f85bd",
-            "name": "9aa48f1e-20e5-447c-b885-e3f08e8f85bd",
+            "%Name": "accad6a4-4b86-4dee-a2a3-7eb725b847fe",
+            "name": "accad6a4-4b86-4dee-a2a3-7eb725b847fe",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         }
@@ -90,11 +90,11 @@
     "layers": [
         {
             "$GMImageLayer": "",
-            "%Name": "68007d7a-04a9-4f4f-ad32-c0c5badff412",
+            "%Name": "e5ee5e00-15c4-421f-b318-a1e15b7f09df",
             "blendMode": 0,
             "displayName": "default",
             "isLocked": false,
-            "name": "68007d7a-04a9-4f4f-ad32-c0c5badff412",
+            "name": "e5ee5e00-15c4-421f-b318-a1e15b7f09df",
             "opacity": 100.0,
             "resourceType": "GMImageLayer",
             "resourceVersion": "2.0",
@@ -163,7 +163,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "5e7844a5-0db6-4f3e-8936-82b60ac25de4",
+                                        "name": "18c2ae82-b938-40d1-9a13-c718bd2ddb64",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -171,7 +171,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "3f77d159-9735-4ee1-b788-a74175d09fb8",
+                            "id": "f29ba303-6a72-44d7-bc1d-041745e0ca4d",
                             "IsCreationKey": false,
                             "Key": 0.0,
                             "Length": 1.0,
@@ -185,7 +185,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "375b5423-1244-4a10-96bd-76c317f4e357",
+                                        "name": "7ffb8353-3da2-4d19-b762-7d8871ff1ce3",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -193,7 +193,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "f30aa53a-b438-4177-a960-40f4bfe04f55",
+                            "id": "d3f87d74-c0e8-4274-af41-843b7c194a1e",
                             "IsCreationKey": false,
                             "Key": 1.0,
                             "Length": 1.0,
@@ -207,7 +207,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "c27c4a6a-895d-4aa2-8094-270e74855886",
+                                        "name": "1a6096da-8c0a-4e2b-a1e9-f60e0fd79dde",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -215,7 +215,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "5f5feac6-bb8e-4372-9a1d-16f2a20a2885",
+                            "id": "4e986ea5-eb3e-4007-9c89-16895b7ca0f0",
                             "IsCreationKey": false,
                             "Key": 2.0,
                             "Length": 1.0,
@@ -229,7 +229,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "f0948969-b2e7-44d5-8f09-9167584dd18c",
+                                        "name": "d5ed68e0-937e-465f-92a6-81adb2e05cba",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -237,7 +237,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "bea64773-c6c5-4d89-8683-1cb1a0edb1a2",
+                            "id": "7ed6d51e-ac9f-42b1-ac53-d6b106f363bd",
                             "IsCreationKey": false,
                             "Key": 3.0,
                             "Length": 1.0,
@@ -251,7 +251,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "7146c767-30e2-44cb-b478-71073d3361ac",
+                                        "name": "3abbcf95-0c43-456d-a51a-eadbdd8ca68f",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -259,7 +259,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "69c672b7-9c7a-40bc-afb0-c5644828b768",
+                            "id": "da2a2766-4be5-4711-a2b2-005cb273e2f5",
                             "IsCreationKey": false,
                             "Key": 4.0,
                             "Length": 1.0,
@@ -273,7 +273,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "ef572d1c-3083-474d-b440-8690d25be96a",
+                                        "name": "58cb14ee-7831-4081-881d-2e98246cad61",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -281,7 +281,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "cd69aad8-d59c-4974-869a-33582fd54142",
+                            "id": "c52f63ad-5f4a-4a8d-a916-2701c5119db1",
                             "IsCreationKey": false,
                             "Key": 5.0,
                             "Length": 1.0,
@@ -295,7 +295,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "b948a0db-cb90-4488-8e71-cffa34203c45",
+                                        "name": "3bcb7358-3177-4197-bc56-6f8811e8569a",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -303,7 +303,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "45b42e28-2d07-4197-9cb1-fe10aca55110",
+                            "id": "167a41e4-6d89-4158-a7a0-66b272252237",
                             "IsCreationKey": false,
                             "Key": 6.0,
                             "Length": 1.0,
@@ -317,7 +317,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "9330acd7-c4f6-44b9-b03c-6de30c80cb59",
+                                        "name": "3afe4b98-7f0d-42a0-924f-9f7dd7d92d42",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -325,7 +325,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "76635f16-4d45-484c-a15e-2b24edd7692d",
+                            "id": "b4d3063b-a0f3-4225-a725-7ff0c3d716bc",
                             "IsCreationKey": false,
                             "Key": 7.0,
                             "Length": 1.0,
@@ -339,7 +339,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "b79404cb-38e5-49e3-b3a0-b334b79749ef",
+                                        "name": "64100c4f-fb1c-4336-880d-53849de3e43a",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -347,7 +347,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "e8c2b37d-ce52-4d74-8c27-c26dabde60b7",
+                            "id": "4419fb0c-218e-4420-a874-1400034ed3ec",
                             "IsCreationKey": false,
                             "Key": 8.0,
                             "Length": 1.0,
@@ -361,7 +361,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "9aa48f1e-20e5-447c-b885-e3f08e8f85bd",
+                                        "name": "accad6a4-4b86-4dee-a2a3-7eb725b847fe",
                                         "path": "sprites/spr_dog/spr_dog.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -369,7 +369,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "1cc5b6e0-28cf-4064-acdd-b0838de13bd4",
+                            "id": "4abeace6-0851-4034-add9-3d0fb18cbfd5",
                             "IsCreationKey": false,
                             "Key": 9.0,
                             "Length": 1.0,

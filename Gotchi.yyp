@@ -191,7 +191,7 @@
             "customOptions": "",
             "directory": "",
             "groupParent": null,
-            "isScaled": true,
+            "isScaled": false,
             "loadType": "default",
             "mipsToGenerate": 0,
             "name": "Default",

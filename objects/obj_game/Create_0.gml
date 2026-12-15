@@ -48,7 +48,6 @@ age_t    = 0;
 neglect  = 0;   // time spent with an empty heart
 sick_t   = 0;   // time spent sick
 dead_t   = 0;
-z_t      = 0;   // snore offset
 
 // button press flash
 btn_a = 0; btn_b = 0; btn_c = 0;

@@ -14,15 +14,15 @@
     "frames": [
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "1ab33276-e05a-4b94-8422-167a30650b1e",
-            "name": "1ab33276-e05a-4b94-8422-167a30650b1e",
+            "%Name": "4512422d-bd39-4644-a903-476d1e2122f9",
+            "name": "4512422d-bd39-4644-a903-476d1e2122f9",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "ddfab820-a07e-458b-ab9a-12817ab5f16f",
-            "name": "ddfab820-a07e-458b-ab9a-12817ab5f16f",
+            "%Name": "351ddbd1-1b09-4d92-9210-61397fbfae9e",
+            "name": "351ddbd1-1b09-4d92-9210-61397fbfae9e",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         }
@@ -34,11 +34,11 @@
     "layers": [
         {
             "$GMImageLayer": "",
-            "%Name": "cc57df9f-9da3-463d-9d37-4e19077de608",
+            "%Name": "610126d4-77ea-4879-9649-aa676eece63d",
             "blendMode": 0,
             "displayName": "default",
             "isLocked": false,
-            "name": "cc57df9f-9da3-463d-9d37-4e19077de608",
+            "name": "610126d4-77ea-4879-9649-aa676eece63d",
             "opacity": 100.0,
             "resourceType": "GMImageLayer",
             "resourceVersion": "2.0",
@@ -107,7 +107,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "1ab33276-e05a-4b94-8422-167a30650b1e",
+                                        "name": "4512422d-bd39-4644-a903-476d1e2122f9",
                                         "path": "sprites/spr_arrow/spr_arrow.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -115,7 +115,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "3a58099a-6f03-4d2a-b7c7-28e91da82294",
+                            "id": "ab465aca-2d8a-45cb-b9f2-83a5fd9b0736",
                             "IsCreationKey": false,
                             "Key": 0.0,
                             "Length": 1.0,
@@ -129,7 +129,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "ddfab820-a07e-458b-ab9a-12817ab5f16f",
+                                        "name": "351ddbd1-1b09-4d92-9210-61397fbfae9e",
                                         "path": "sprites/spr_arrow/spr_arrow.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -137,7 +137,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "9821bdda-7ecc-422a-b3ed-a01f15879e1e",
+                            "id": "55922912-dab8-4b2d-86f4-abd6af107179",
                             "IsCreationKey": false,
                             "Key": 1.0,
                             "Length": 1.0,

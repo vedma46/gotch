@@ -15,7 +15,7 @@
   "option_html5_google_tracking_id":"",
   "option_html5_icon":"${base_options_dir}/html5/fav.ico",
   "option_html5_index":"",
-  "option_html5_interpolate_pixels":true,
+  "option_html5_interpolate_pixels":false,
   "option_html5_jsprepend":"(function(){var s=document.createElement('style');s.textContent='html,body{width:100%;height:100%;overflow:hidden;background:#000}#gm4html5_div_id{display:flex;justify-content:center;align-items:center;width:100%;height:100%}canvas{image-rendering:pixelated;image-rendering:crisp-edges}';document.head.appendChild(s);function f(){var c=document.getElementById('canvas');if(!c)return;var a=720/840;var w=Math.min(720,window.innerWidth,window.innerHeight*a);c.style.width=w+'px';c.style.height=(w/a)+'px';}window.addEventListener('resize',f);window.addEventListener('load',f);f();})();",
   "option_html5_loadingbar":"",
   "option_html5_localrunalert":true,

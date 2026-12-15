@@ -163,7 +163,8 @@ def synth(path, notes, vol=0.35):
                 v = (random.random() * 2 - 1) * dur * -1  # unused
             else:
                 v = 1.0 if (i * freq / RATE) % 1.0 < 0.5 else -1.0
-            out += struct.pack("<h", int(v * env * vol * 32767))
+            s_val = int(max(-1.0, min(1.0, v * env * vol)) * 32767)
+            out += struct.pack("<h", s_val)
     w = wave.open(path, "wb")
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
     w.writeframes(bytes(out)); w.close()
@@ -175,7 +176,8 @@ def synth_noise(path, dur, vol=0.25):
     for i in range(n):
         env = (1.0 - i / n)
         prev = prev * 0.7 + (random.random() * 2 - 1) * 0.3
-        out += struct.pack("<h", int(prev * 3 * env * vol * 32767))
+        s_val = int(max(-1.0, min(1.0, prev * 3 * env * vol)) * 32767)
+        out += struct.pack("<h", s_val)
     w = wave.open(path, "wb")
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
     w.writeframes(bytes(out)); w.close()
@@ -694,7 +696,7 @@ def write_yyp():
         "TextureGroups": [{"$GMTextureGroup": "", "%Name": "Default",
                            "autocrop": True, "border": 4, "compressFormat": "none",
                            "customOptions": "", "directory": "",
-                           "groupParent": None, "isScaled": True,
+                           "groupParent": None, "isScaled": False,
                            "loadType": "default", "mipsToGenerate": 0,
                            "name": "Default", "resourceType": "GMTextureGroup",
                            "resourceVersion": "2.0", "targets": -1}]}

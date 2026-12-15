@@ -35,7 +35,7 @@ if (dead) {
 // ---------------- needs / attention ----------------
 needs_attention = (hunger <= 0) || (happy <= 0) || (energy <= 1)
                 || sick || (poop > 0);
-if (needs_attention && !asleep && t mod 300 == 0)
+if (needs_attention && !asleep && state == "main" && t mod 300 == 0)
     audio_play_sound(snd_call, 1, false);
 
 // ---------------- time decay ----------------
@@ -60,7 +60,7 @@ if (!asleep) {
     }
 }
 
-if (hunger <= 0 || happy <= 0 || poop >= 2) neglect += sp; else neglect = 0;
+if (hunger <= 0 || happy <= 0 || energy <= 0 || poop >= 2) neglect += sp; else neglect = 0;
 if (neglect >= 60 * 45 && !sick) {
     sick = true;
     audio_play_sound(snd_sick, 1, false);
@@ -167,13 +167,18 @@ case "food":
     break;
 
 case "game":
-    g_t += sp;
+    g_t++;
     mouth_t = max(0, mouth_t - 1);
     if (_c) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
     switch (g_phase) {
     case 0:                                          // steer the pup under the ball
-        if (_a) { g_dog = (g_dog + 2) mod 3; audio_play_sound(snd_move, 1, false); }
-        if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
+        var _go_l = keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_left)
+                 || (mouse_check_button_pressed(mb_left) && point_in_circle(mouse_x, mouse_y, 60, BTN_Y, BTN_R + 4));
+        var _go_r = keyboard_check_pressed(ord("X")) || keyboard_check_pressed(vk_right)
+                 || keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space)
+                 || (mouse_check_button_pressed(mb_left) && point_in_circle(mouse_x, mouse_y, 120, BTN_Y, BTN_R + 4));
+        if (_go_l) { g_dog = (g_dog + 2) mod 3; audio_play_sound(snd_move, 1, false); }
+        else if (_go_r) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
         b_t++;
         if (b_t mod 4 == 0) g_by += 2;               // stepped pixel fall, ~3.2 s
         if (g_by >= 54 && g_dog == g_ball) {         // caught at mouth level

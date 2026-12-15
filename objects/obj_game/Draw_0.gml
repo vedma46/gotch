@@ -144,8 +144,8 @@ case "game":
 
     // caught ball held in the mouth for a moment
     if (mouth_t > 0)
-        draw_sprite_ext(spr_ball, 0, lanes[g_dog] + 2 * gs - 8,
-                        _dy2 + 8.5 * gs - 8, 2, 2, 0, c_white, 1);
+        draw_sprite_ext(spr_ball, 0, lanes[g_dog] - 8,
+                        _dy2 + 9 * gs - 8, 2, 2, 0, c_white, 1);
 
     if (g_phase == 0) {                                // falling ball
         draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 70 + g_by, 2, 2, 0, c_white, 1);
