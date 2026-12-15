@@ -13,19 +13,19 @@ function draw_px_text(_str, _x, _y, _s, _col) {
     return ox - _x;
 }
 
-// slanted (italic-ish) pixel text via sprite shearing
+// slanted (italic-ish) pixel text: each glyph is drawn as 7 horizontal
+// strips, top rows shifted right by _sk — classic pixel shear
 function draw_px_text_slanted(_str, _x, _y, _s, _col, _sk) {
     var ox = _x;
     for (var i = 1; i <= string_length(_str); i++) {
         var ch = string_char_at(_str, i);
         var idx = string_pos(ch, FCHARS) - 1;
         if (idx < 0) { ox += 3 * _s; continue; }
-        draw_sprite_pos(spr_font, idx,
-            ox + _sk,        _y,
-            ox + 4 * _s + _sk, _y,
-            ox + 4 * _s,     _y + 7 * _s,
-            ox,              _y + 7 * _s,
-            _col, _col, _col, _col, 1);
+        for (var r = 0; r < 7; r++) {
+            var sh = _sk * (6 - r) / 6;
+            draw_sprite_part_ext(spr_font, idx, 0, r, 4, 1,
+                ox + sh, _y + r * _s, _s, _s, _col, 1);
+        }
         ox += 5 * _s;
     }
     return ox - _x;
