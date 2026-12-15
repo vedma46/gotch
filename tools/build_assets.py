@@ -290,11 +290,12 @@ def make_sound(name, builder):
     save_json(os.path.join(sdir, name + ".yy"), yy)
 
 # ================================================================ PIXEL ART
-# dog palette
+# toy terrier palette (reddish tan, erect ears)
 DOG = {
     'o': (58, 40, 30, 255),      # outline
-    'w': (255, 242, 210, 255),   # fur
-    'b': (168, 108, 58, 255),    # brown patch
+    'w': (214, 132, 62, 255),    # reddish tan fur
+    'b': (156, 88, 44, 255),     # darker rust (ear outer)
+    'i': (122, 62, 38, 255),     # inner ear
     'd': (40, 28, 26, 255),      # mouth dark
     'e': (30, 26, 30, 255),      # eye
     'p': (235, 110, 130, 255),   # tongue pink
@@ -303,186 +304,41 @@ DOG = {
     'c': (245, 250, 255, 255),   # wing white
 }
 
-dog_idle1 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_idle2 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwdwwwwdwwbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwddwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_happy1 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwddddddwwbbo",
-"obbwwwppppwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_happy2 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwddddwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_sad = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwwwwnnwwwwbbo",
-"obbdwwwwwwwwdbbo",
-".bbdwwwwwwwwdbb.",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_eat1 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwddddddddwbbo",
-"obbwdppppppdwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_eat2 = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwewwwwewwbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwddwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_sleep = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbweewwwweewbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_sick = [
-"................",
-"....oooooooo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbwewewwewewbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwwwwwwppbo",
-".bbwwwwwwwwwppb.",
-"obbwwwwwwwwwwbbo",
-".bbwwwwwwwwwwbb.",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
-dog_dead = [
-".....oyyyyo.....",
-"....oyyyyyyo....",
-"..oowwwwwwwwoo..",
-".owwwwwwwwwwwwo.",
-"obbwwwwwwwwwwbbo",
-"obbwwwwwwwwwwbbo",
-"obbweewwwweewbbo",
-"obbwwwwnnwwwwbbo",
-"obbwwwwddwwwwbbo",
-"ccbwwwwwwwwwwbcc",
-".ccwwwwwwwwwwcc.",
-"..ccwwwwwwwwcc..",
-".owwwwwwwwwwwwo.",
-"..owwo..owwo....",
-"................",
-"................",
-]
+def _toy(eyes, mouth, r10=None, halo=False, wings=False):
+    """16x16 toy terrier frame. eyes/mouth are 8-char interior strings."""
+    top = ([".....oyyyyo.....", "....oyyyyyyo...."] if halo
+           else ["................", "..oo........oo.."])
+    r9 = ("ccwwww" + mouth[2:6] + "wwwwcc") if wings else ".oww" + mouth + "wwo."
+    r10 = r10 or ("occ" + "w" * 9 + "cco." if wings else ".owwwwwwwwwwwwo.")
+    r11 = "..ccwwwwwwcc...." if wings else ".owwwwwwwwwwwwo."
+    return top + [
+        ".obbo......obbo.",
+        ".obibo....obibo.",
+        ".obbbo....obbbo.",
+        ".owwwwoooowwwwo.",
+        ".owwwwwwwwwwwwo.",
+        ".oww" + eyes + "wwo.",
+        ".owwwww" + "nn" + "wwwwwo.",
+        r9,
+        r10,
+        r11,
+        "..o" + "w" * 10 + "o..",
+        "...owwo..owwo...",
+        "................",
+        "................",
+    ]
+
+dog_idle1  = _toy("wewwwwew", "wwwwwwww")
+dog_idle2  = _toy("wdwwwwdw", "wwwwddww")
+dog_happy1 = _toy("wewwwwew", "dddddddd", r10=".owwppppppppwwo.")
+dog_happy2 = _toy("wewwwwew", "wwddddww")
+dog_sad    = _toy("wewwwwew", "wdwwwwdw")
+dog_eat1   = _toy("wewwwwew", "dddddddd", r10=".owwppppppppwwo.")
+dog_eat2   = _toy("wewwwwew", "wwwwddww")
+dog_sleep  = _toy("weewweew", "wwwwwwww")
+dog_sick   = _toy("weweweww", "wwwwwwpp", r10=".owwwwwwwwppwwo.")
+dog_dead   = _toy("weewweew", "wwwwddww",
+                  r10="occ" + "w" * 9 + "cco.", halo=True, wings=True)
 DOG_FRAMES = [dog_idle1, dog_idle2, dog_happy1, dog_happy2,
               dog_sad, dog_eat1, dog_eat2, dog_sleep, dog_sick, dog_dead]
 # frame indices: 0,1 idle | 2,3 happy | 4 sad | 5,6 eat | 7 sleep | 8 sick | 9 dead
@@ -728,8 +584,9 @@ FONT = {
  'T': ["####", "..#.", "..#.", "..#.", "..#.", "..#.", "..#."],
  'W': ["#..#", "#..#", "#..#", "#..#", "####", "#..#", "#..#"],
  'Z': ["####", "...#", "..#.", ".#..", "#...", "#...", "####"],
+ 'D': ["##..", "#.#.", "#..#", "#..#", "#..#", "#.#.", "##.."],
 }
-FCHARS = "0123456789!?ABCEGHIKOPRSTWZ"
+FCHARS = "0123456789!?ABCEGHIKOPRSTWZD"
 assert all(c in FONT for c in FCHARS)
 FONT_FRAMES = [FONT[c] for c in FCHARS]
 

@@ -14,8 +14,8 @@
     "frames": [
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "81bc11c5-c2a7-4ab0-9056-d8063ba845e6",
-            "name": "81bc11c5-c2a7-4ab0-9056-d8063ba845e6",
+            "%Name": "c7a51b37-e256-4565-9a1f-b659fe85160d",
+            "name": "c7a51b37-e256-4565-9a1f-b659fe85160d",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         }
@@ -27,11 +27,11 @@
     "layers": [
         {
             "$GMImageLayer": "",
-            "%Name": "d0210cd8-573d-46f3-856f-bd8153956636",
+            "%Name": "15d54ba3-f4e0-48b1-ad5f-c6d8677315bb",
             "blendMode": 0,
             "displayName": "default",
             "isLocked": false,
-            "name": "d0210cd8-573d-46f3-856f-bd8153956636",
+            "name": "15d54ba3-f4e0-48b1-ad5f-c6d8677315bb",
             "opacity": 100.0,
             "resourceType": "GMImageLayer",
             "resourceVersion": "2.0",
@@ -100,7 +100,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "81bc11c5-c2a7-4ab0-9056-d8063ba845e6",
+                                        "name": "c7a51b37-e256-4565-9a1f-b659fe85160d",
                                         "path": "sprites/spr_poop/spr_poop.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -108,7 +108,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "8be49878-d082-410b-b872-8336379d3368",
+                            "id": "65116814-46a5-4de2-baad-3c2583180e25",
                             "IsCreationKey": false,
                             "Key": 0.0,
                             "Length": 1.0,

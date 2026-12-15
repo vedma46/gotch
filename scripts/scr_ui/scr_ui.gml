@@ -1,4 +1,4 @@
-#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZ"
+#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZD"
 
 // draw pixel text (spr_font is white -> tinted by _col). returns width drawn.
 function draw_px_text(_str, _x, _y, _s, _col) {
@@ -13,6 +13,24 @@ function draw_px_text(_str, _x, _y, _s, _col) {
     return ox - _x;
 }
 
+// slanted (italic-ish) pixel text via sprite shearing
+function draw_px_text_slanted(_str, _x, _y, _s, _col, _sk) {
+    var ox = _x;
+    for (var i = 1; i <= string_length(_str); i++) {
+        var ch = string_char_at(_str, i);
+        var idx = string_pos(ch, FCHARS) - 1;
+        if (idx < 0) { ox += 3 * _s; continue; }
+        draw_sprite_pos(spr_font, idx,
+            ox + _sk,        _y,
+            ox + 4 * _s + _sk, _y,
+            ox + 4 * _s,     _y + 7 * _s,
+            ox,              _y + 7 * _s,
+            _col, 1);
+        ox += 5 * _s;
+    }
+    return ox - _x;
+}
+
 // draw a row of 4 hearts, _n filled
 function draw_hearts(_x, _y, _n, _s) {
     for (var i = 0; i < 4; i++) {
@@ -21,8 +39,9 @@ function draw_hearts(_x, _y, _n, _s) {
 }
 
 // icon center position on the LCD (0..3 top row, 4..7 bottom)
-function icon_cx(i) { return 60 + (i mod 4) * 36; }
-function icon_cy(i) { return i < 4 ? 60 : 172; }
+// centered in LCD 40..200 x, margins 32 / spacing 32; rows y=60/168
+function icon_cx(i) { return 72 + (i mod 4) * 32; }
+function icon_cy(i) { return i < 4 ? 60 : 168; }
 
 // full game reset -> back to a newborn pup
 function pet_reset() {

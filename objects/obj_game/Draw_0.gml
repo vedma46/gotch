@@ -6,8 +6,8 @@ draw_roundrect_ext(8, 6, 232, 276, 60, 60, true);
 
 // keychain ring
 draw_set_color(make_color_rgb(170, 166, 158));
-draw_circle(120, 8, 9, true);
-draw_circle(120, 8, 5, true);
+draw_circle(120, 3, 7, true);
+draw_circle(120, 3, 4, true);
 
 // shell top highlight
 draw_set_alpha(0.5);
@@ -15,8 +15,8 @@ draw_set_color(make_color_rgb(255, 252, 244));
 draw_roundrect_ext(16, 10, 224, 40, 24, 24, false);
 draw_set_alpha(1);
 
-// brand
-draw_px_text("GOTCHI", 90, 20, 2, make_color_rgb(120, 116, 132));
+// brand — slanted pixel logo, centered on the shell (text width 90 + skew 4)
+draw_px_text_slanted("GOTCHIDOG", 73, 15, 2, make_color_rgb(120, 116, 132), 4);
 
 // ================= bezel + LCD =================
 draw_set_color(make_color_rgb(52, 50, 60));
@@ -75,7 +75,7 @@ case "food":
     // poop piles on the floor
     if (!dead) {
         if (anim == "flush") {
-            var fy = 152 + (45 - busy) * 3;            // sliding out
+            var fy = 152 + (45 - busy) * 0.2;          // sinks into the floor, stays inside the LCD
             draw_set_alpha(max(0, 1 - (45 - busy) / 45));
             draw_sprite_ext(spr_poop, 0, 48, fy, 2, 2, 0, c_white, 1);
             draw_set_alpha(1);
