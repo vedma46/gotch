@@ -7,7 +7,7 @@
     "inheritLayers": false,
     "instanceCreationOrder": [
         {
-            "name": "inst_b2f94d2a0b73",
+            "name": "inst_c3dc3bb7b0f0",
             "path": "rooms/Room1/Room1.yy"
         }
     ],
@@ -29,7 +29,7 @@
             "instances": [
                 {
                     "$GMRInstance": "v4",
-                    "%Name": "inst_b2f94d2a0b73",
+                    "%Name": "inst_c3dc3bb7b0f0",
                     "colour": 4294967295,
                     "frozen": false,
                     "hasCreationCode": false,
@@ -40,7 +40,7 @@
                     "inheritedItemId": null,
                     "inheritItemSettings": false,
                     "isDnd": false,
-                    "name": "inst_b2f94d2a0b73",
+                    "name": "inst_c3dc3bb7b0f0",
                     "objectId": {
                         "name": "obj_game",
                         "path": "objects/obj_game/obj_game.yy"

@@ -153,14 +153,15 @@ case "game":
     break;
 
 case "stat":
-    draw_sprite_ext(spr_food, 0, 50, 74, 2, 2, 0, c_white, 1);
-    draw_hearts(80, 78, hunger, 2);
-    draw_sprite_ext(spr_icons, 2, 50, 98, 2, 2, 0, c_white, 1);
-    draw_hearts(80, 102, happy, 2);
-    draw_sprite_ext(spr_icons, 1, 50, 122, 2, 2, 0, c_white, 1);
-    draw_hearts(80, 126, energy, 2);
-    draw_px_text("AGE " + string(age), 50, 152, 2, make_color_rgb(52, 50, 60));
-    draw_px_text("WT " + string(weight) + "KG", 50, 168, 2, make_color_rgb(52, 50, 60));
+    draw_sprite_ext(spr_food, 0, 50, 66, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 70, hunger, 2);
+    draw_sprite_ext(spr_icons, 2, 50, 90, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 94, happy, 2);
+    draw_sprite_ext(spr_icons, 1, 50, 114, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 118, energy, 2);
+    draw_px_text("AGE " + string(age), 50, 142, 2, make_color_rgb(52, 50, 60));
+    draw_px_text("WT " + string(weight) + "KG", 50, 156, 2, make_color_rgb(52, 50, 60));
+    draw_px_text(speed_x10 ? "X10 ON" : "X10 OFF", 50, 170, 2, make_color_rgb(52, 50, 60));
     break;
 }
 

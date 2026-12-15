@@ -14,15 +14,15 @@
     "frames": [
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "d8eafd1f-eef3-4730-9064-de1c196ca1eb",
-            "name": "d8eafd1f-eef3-4730-9064-de1c196ca1eb",
+            "%Name": "6d48c4f7-4857-41db-a7d8-bce13d2f9724",
+            "name": "6d48c4f7-4857-41db-a7d8-bce13d2f9724",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         },
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "fc4e6de0-b807-43eb-aadf-b0fd46c4f699",
-            "name": "fc4e6de0-b807-43eb-aadf-b0fd46c4f699",
+            "%Name": "fc663ccd-081a-4387-9846-132b6db4e179",
+            "name": "fc663ccd-081a-4387-9846-132b6db4e179",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         }
@@ -34,11 +34,11 @@
     "layers": [
         {
             "$GMImageLayer": "",
-            "%Name": "c6f65d4d-b8ed-494a-94fa-112a1f5ac3c0",
+            "%Name": "2326afe0-b0d0-4550-8c85-ce3b8d93af2d",
             "blendMode": 0,
             "displayName": "default",
             "isLocked": false,
-            "name": "c6f65d4d-b8ed-494a-94fa-112a1f5ac3c0",
+            "name": "2326afe0-b0d0-4550-8c85-ce3b8d93af2d",
             "opacity": 100.0,
             "resourceType": "GMImageLayer",
             "resourceVersion": "2.0",
@@ -107,7 +107,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "d8eafd1f-eef3-4730-9064-de1c196ca1eb",
+                                        "name": "6d48c4f7-4857-41db-a7d8-bce13d2f9724",
                                         "path": "sprites/spr_heart/spr_heart.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -115,7 +115,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "3ece398b-9917-456e-a5f9-7b5849ef7eaa",
+                            "id": "75724f3c-5d25-4ce4-81fd-bebb16960433",
                             "IsCreationKey": false,
                             "Key": 0.0,
                             "Length": 1.0,
@@ -129,7 +129,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "fc4e6de0-b807-43eb-aadf-b0fd46c4f699",
+                                        "name": "fc663ccd-081a-4387-9846-132b6db4e179",
                                         "path": "sprites/spr_heart/spr_heart.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -137,7 +137,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "bbf6a11b-07c8-4658-9dcd-5843ca129939",
+                            "id": "d3df1fc5-3548-4f97-b5c3-f83a2c95990e",
                             "IsCreationKey": false,
                             "Key": 1.0,
                             "Length": 1.0,

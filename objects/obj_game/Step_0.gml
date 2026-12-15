@@ -1,4 +1,5 @@
 t++;
+var sp = speed_x10 ? 10 : 1;   // x10 fast-forward multiplier (stat screen toggle)
 btn_a = max(0, btn_a - 1);
 btn_b = max(0, btn_b - 1);
 btn_c = max(0, btn_c - 1);
@@ -20,7 +21,7 @@ if (mouse_check_button_pressed(mb_left)) {
 
 // ---------------- dead -> rebirth ----------------
 if (dead) {
-    dead_t++;
+    dead_t += sp;
     if (dead_t > 60 && (_a || _b || _c)) pet_reset();
     exit;
 }
@@ -32,34 +33,34 @@ if (needs_attention && !asleep && t mod 300 == 0)
     audio_play_sound(snd_call, 1, false);
 
 // ---------------- time decay ----------------
-age_t++;
+age_t += sp;
 if (age_t >= 60 * 90) { age++; age_t = 0; }          // +1 year every 90 s
 
 if (!asleep) {
-    decay_h++;
+    decay_h += sp;
     if (decay_h >= 60 * 35) { hunger = max(0, hunger - 1); decay_h = 0; }
-    decay_p++;
+    decay_p += sp;
     if (decay_p >= 60 * 50) { happy = max(0, happy - 1); decay_p = 0; }
-    decay_e++;
+    decay_e += sp;
     if (decay_e >= 60 * 70) { energy = max(0, energy - 1); decay_e = 0; }
-    poop_t++;
+    poop_t += sp;
     if (poop_t >= 60 * 60) { poop = min(2, poop + 1); poop_t = 0; }
 } else {
     // sleeping recharges energy; wake up on its own when fully rested
-    decay_e++;
+    decay_e += sp;
     if (decay_e >= 60 * 15) {
         energy = min(4, energy + 1); decay_e = 0;
         if (energy >= 4) { asleep = false; audio_play_sound(snd_confirm, 1, false); }
     }
 }
 
-if (hunger <= 0 || happy <= 0 || poop >= 2) neglect++; else neglect = 0;
+if (hunger <= 0 || happy <= 0 || poop >= 2) neglect += sp; else neglect = 0;
 if (neglect >= 60 * 45 && !sick) {
     sick = true;
     audio_play_sound(snd_sick, 1, false);
 }
 if (sick) {
-    sick_t++;
+    sick_t += sp;
     if (sick_t >= 60 * 120) {                        // 2 min untreated -> death
         dead = true; dead_t = 0; sick = false;
         audio_play_sound(snd_death, 1, false);
@@ -68,7 +69,7 @@ if (sick) {
 
 // ---------------- busy animation lock ----------------
 if (busy > 0) {
-    busy--;
+    busy -= sp;
     if (busy <= 0) anim = "";
     exit;
 }
@@ -160,7 +161,7 @@ case "food":
     break;
 
 case "game":
-    g_t++;
+    g_t += sp;                                       // ball speed stays 1x (catchable)
     if (_c) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
     switch (g_phase) {
     case 0:                                          // ball falling — steer the pup
@@ -190,6 +191,10 @@ case "game":
     break;
 
 case "stat":
-    if (_b || _c || _a) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
+    if (_b) {                                        // toggle x10 fast-forward
+        speed_x10 = !speed_x10;
+        audio_play_sound(snd_confirm, 1, false);
+    }
+    if (_c || _a) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
     break;
 }

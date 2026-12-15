@@ -1,4 +1,4 @@
-#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZD"
+#macro FCHARS "0123456789!?ABCEGHIKOPRSTWZDX"
 
 // draw pixel text (spr_font is white -> tinted by _col). returns width drawn.
 function draw_px_text(_str, _x, _y, _s, _col) {
@@ -50,5 +50,6 @@ function pet_reset() {
     sel = -1; state = "main"; busy = 0; anim = "";
     decay_h = 0; decay_p = 0; decay_e = 0; poop_t = 0; age_t = 0;
     neglect = 0; sick_t = 0; dead_t = 0;
+    speed_x10 = false;
     audio_play_sound(snd_born, 1, false);
 }

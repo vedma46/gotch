@@ -53,6 +53,8 @@ z_t      = 0;   // snore offset
 // button press flash
 btn_a = 0; btn_b = 0; btn_c = 0;
 
+speed_x10 = false;   // debug fast-forward, toggled on the stat screen
+
 audio_play_sound(snd_bgm, 1, true);   // chill bgm loop
 
 needs_attention = false;
