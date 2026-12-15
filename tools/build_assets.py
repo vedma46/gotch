@@ -425,18 +425,18 @@ icon_light = [  # bulb
 "............",
 "............",
 ]
-icon_play = [   # ball
+icon_play = [   # star
 "............",
-"...oooooo...",
-"..owwwwwwo..",
-".owbbwwbbwo.",
-".owwwwwwwwo.",
-".obwwwwwwbo.",
-".owwwwwwwwo.",
-".owbbwwbbwo.",
-"..owwwwwwo..",
-"...oooooo...",
-"............",
+".....oo.....",
+"....oyyo....",
+"....oyyyo...",
+"..oyyyyyyo..",
+".oyyyyyyyyo.",
+"..oyyyyyyo..",
+"...oyyyyo...",
+"..oyy.oyyo..",
+".oyyo..oyyo.",
+".oo......oo.",
 "............",
 ]
 icon_med = [    # capsule
@@ -469,30 +469,30 @@ icon_bath = [   # droplet
 ]
 icon_stat = [   # bar chart
 "............",
-"..........o.",
-"..........o.",
-"......o...o.",
-"......o.o.o.",
-"..o...o.o.o.",
-"..o.o.o.o.o.",
+"..........g.",
+"..........g.",
+"......g...g.",
+"......g.g.g.",
+"..g...g.g.g.",
+"..g.g.g.g.g.",
 "oooooooooooo",
 "............",
 "............",
 "............",
 "............",
 ]
-icon_disc = [   # shouting face
+icon_disc = [   # petting hand
 "............",
-"...oooooo...",
-"..owwwwwwo..",
-".owewwwewo..",
-".owwwwwwwwo.",
-".owwddddwwo.",
-".owwddddwwo.",
+"..o..o..o...",
+".owo.ow.owo.",
+".owo.ow.owo.",
+".owowowowwo.",
 ".owwwwwwwwo.",
 "..owwwwwwo..",
-"...oooooo...",
-"............",
+"..owwwwwwo..",
+"...owwwwo...",
+"...owwwo....",
+"....ooo.....",
 "............",
 ]
 icon_attn = [   # !
@@ -529,6 +529,19 @@ heart_empty = [
 ".o...o.",
 "..o.o..",
 "...o...",
+]
+
+# ---- ball 8x8 (fetch mini-game)
+BALL = {'o': (58, 50, 60, 255), 'w': (250, 246, 235, 255), 'r': (215, 60, 70, 255)}
+ball1 = [
+"..oooo..",
+".owwwwo.",
+"owrwwrwo",
+"owwwwwwo",
+"owwwwwwo",
+"owrwwrwo",
+".owwwwo.",
+"..oooo..",
 ]
 
 # ---- arrows 10x8: 0 left, 1 right
@@ -598,6 +611,7 @@ def main():
     make_sprite("spr_icons", ICONS, ICON, 12, 12)
     make_sprite("spr_heart", [heart_full, heart_empty], HEART, 7, 6)
     make_sprite("spr_arrow", [arrow_l, arrow_r], ARROW, 10, 8)
+    make_sprite("spr_ball", [ball1], BALL, 8, 8)
     make_sprite("spr_font", FONT_FRAMES, F_ON, 4, 7)
 
     make_sound("snd_move",   lambda p: synth(p, [(1500, 0.035)]))
@@ -632,6 +646,7 @@ RESOURCES = [
     ("spr_icons", "sprites/spr_icons/spr_icons.yy"),
     ("spr_heart", "sprites/spr_heart/spr_heart.yy"),
     ("spr_arrow", "sprites/spr_arrow/spr_arrow.yy"),
+    ("spr_ball", "sprites/spr_ball/spr_ball.yy"),
     ("spr_font", "sprites/spr_font/spr_font.yy"),
     ("snd_move", "sounds/snd_move/snd_move.yy"),
     ("snd_confirm", "sounds/snd_confirm/snd_confirm.yy"),

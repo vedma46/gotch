@@ -63,6 +63,12 @@
         },
         {
             "id": {
+                "name": "spr_ball",
+                "path": "sprites/spr_ball/spr_ball.yy"
+            }
+        },
+        {
+            "id": {
                 "name": "spr_font",
                 "path": "sprites/spr_font/spr_font.yy"
             }

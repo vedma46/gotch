@@ -12,6 +12,7 @@ BTN_R  = 17;
 // ---- pet stats ----
 hunger = 4;          // 0..4 hearts
 happy  = 4;          // 0..4 hearts
+energy = 4;          // 0..4 hearts — drains while awake, sleep restores
 weight = 5;          // kg
 age    = 0;          // years
 poop   = 0;          // 0..2 piles on screen
@@ -27,10 +28,13 @@ busy   = 0;          // >0 = animation playing, input locked
 anim   = "";         // "eat" | "flush" | "med" | "happy" | "sad"
 feed_i = 0;          // 0 meal / 1 snack
 
-// guess-left/right game
-g_dir   = 0;         // dog's hidden choice 0=left 1=right
-g_guess = -1;
-g_phase = 0;         // 0 pick, 1 reveal, 2 result
+// ball-catch game: A/B move the pup between 3 lanes to catch the falling ball
+g_dog   = 1;         // pup lane 0..2
+g_ball  = 0;         // ball lane 0..2
+g_by    = 0;         // ball fall progress (px)
+g_round = 0;         // ball number, 5 per game
+g_score = 0;         // caught count
+g_phase = 0;         // 0 falling, 1 land flash, 2 final result
 g_t     = 0;
 g_win   = false;
 
@@ -38,6 +42,7 @@ g_win   = false;
 t        = 0;   // global anim clock
 decay_h  = 0;   // hunger decay
 decay_p  = 0;   // happiness decay
+decay_e  = 0;   // energy decay / sleep recharge
 poop_t   = 0;
 age_t    = 0;
 neglect  = 0;   // time spent with an empty heart

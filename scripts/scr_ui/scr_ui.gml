@@ -45,10 +45,10 @@ function icon_cy(i) { return i < 4 ? 60 : 168; }
 
 // full game reset -> back to a newborn pup
 function pet_reset() {
-    hunger = 4; happy = 4; weight = 5; age = 0;
+    hunger = 4; happy = 4; energy = 4; weight = 5; age = 0;
     poop = 0; sick = false; asleep = false; dead = false;
     sel = -1; state = "main"; busy = 0; anim = "";
-    decay_h = 0; decay_p = 0; poop_t = 0; age_t = 0;
+    decay_h = 0; decay_p = 0; decay_e = 0; poop_t = 0; age_t = 0;
     neglect = 0; sick_t = 0; dead_t = 0;
     audio_play_sound(snd_born, 1, false);
 }

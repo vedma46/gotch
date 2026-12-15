@@ -26,7 +26,8 @@ if (dead) {
 }
 
 // ---------------- needs / attention ----------------
-needs_attention = (hunger <= 0) || (happy <= 0) || sick || (poop > 0);
+needs_attention = (hunger <= 0) || (happy <= 0) || (energy <= 1)
+                || sick || (poop > 0);
 if (needs_attention && !asleep && t mod 300 == 0)
     audio_play_sound(snd_call, 1, false);
 
@@ -39,8 +40,17 @@ if (!asleep) {
     if (decay_h >= 60 * 35) { hunger = max(0, hunger - 1); decay_h = 0; }
     decay_p++;
     if (decay_p >= 60 * 50) { happy = max(0, happy - 1); decay_p = 0; }
+    decay_e++;
+    if (decay_e >= 60 * 70) { energy = max(0, energy - 1); decay_e = 0; }
     poop_t++;
     if (poop_t >= 60 * 60) { poop = min(2, poop + 1); poop_t = 0; }
+} else {
+    // sleeping recharges energy; wake up on its own when fully rested
+    decay_e++;
+    if (decay_e >= 60 * 15) {
+        energy = min(4, energy + 1); decay_e = 0;
+        if (energy >= 4) { asleep = false; audio_play_sound(snd_confirm, 1, false); }
+    }
 }
 
 if (hunger <= 0 || happy <= 0 || poop >= 2) neglect++; else neglect = 0;
@@ -88,11 +98,12 @@ case "main":
             asleep = true;
             audio_play_sound(snd_sleep, 1, false);
             break;
-        case 2:                                      // game
+        case 2:                                      // ball game
             if (sick) { anim = "sad"; busy = 40; audio_play_sound(snd_sad, 1, false); }
             else {
-                state = "game"; g_phase = 0; g_guess = -1;
-                g_dir = irandom(1); g_t = 0;
+                state = "game"; g_phase = 0; g_t = 0;
+                g_dog = 1; g_ball = irandom(2); g_by = 0;
+                g_round = 0; g_score = 0; g_win = false;
                 audio_play_sound(snd_confirm, 1, false);
             }
             break;
@@ -152,26 +163,28 @@ case "game":
     g_t++;
     if (_c) { state = "main"; audio_play_sound(snd_cancel, 1, false); }
     switch (g_phase) {
-    case 0:                                          // waiting for a guess
-        if (keyboard_check_pressed(vk_right)) { g_guess = 1; g_phase = 1; g_t = 0;
-                  g_win = (g_dir == 1); audio_play_sound(snd_move, 1, false); }
-        else if (_a) { g_guess = 0; g_phase = 1; g_t = 0; g_win = (g_dir == 0);
-                  audio_play_sound(snd_move, 1, false); }
-        else if (_b) { g_guess = 1; g_phase = 1; g_t = 0; g_win = (g_dir == 1);
-                  audio_play_sound(snd_move, 1, false); }
-        break;
-    case 1:                                          // reveal
-        if (g_t >= 30) {
-            g_phase = 2; g_t = 0;
-            if (g_win) { happy = min(4, happy + 1);
-                         audio_play_sound(snd_happy, 1, false); }
-            else audio_play_sound(snd_sad, 1, false);
+    case 0:                                          // ball falling — steer the pup
+        if (_a) { g_dog = (g_dog + 2) mod 3; audio_play_sound(snd_move, 1, false); }
+        if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
+        g_by += 2.4;
+        if (g_by >= 96) {                            // ball reaches the floor
+            g_phase = 1; g_t = 0;
+            if (g_dog == g_ball) { g_score++; g_win = true;
+                                   audio_play_sound(snd_happy, 1, false); }
+            else { g_win = false; audio_play_sound(snd_sad, 1, false); }
         }
         break;
-    case 2:                                          // show result, next round
-        if (g_t >= 60) {
-            g_phase = 0; g_t = 0; g_guess = -1; g_dir = irandom(1);
+    case 1:                                          // catch/miss flash, next ball
+        if (g_t >= 35) {
+            g_t = 0; g_round++;
+            if (g_round >= 5) {
+                g_phase = 2; g_t = 0;
+                if (g_score >= 3) happy = min(4, happy + 1);
+            } else { g_phase = 0; g_ball = irandom(2); g_by = 0; }
         }
+        break;
+    case 2:                                          // final score, back to main
+        if (g_t >= 80) { state = "main"; }
         break;
     }
     break;

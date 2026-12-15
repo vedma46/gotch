@@ -39,15 +39,13 @@ for (var i = 0; i < 8; i++) {
     var cx = icon_cx(i), cy = icon_cy(i);
     // attention icon blinks when pet needs care
     if (i == 7 && needs_attention && (t div 18) mod 2 == 0) continue;
-    if (sel == i) {
+    if (sel == i) {                                    // translucent selection square
+        draw_set_alpha(0.35);
         draw_set_color(make_color_rgb(52, 50, 60));
-        draw_roundrect_ext(cx - 15, cy - 15, cx + 15, cy + 15, 5, 5, false);
+        draw_rectangle(cx - 15, cy - 15, cx + 15, cy + 15, false);
+        draw_set_alpha(1);
     }
     draw_sprite_ext(spr_icons, i, cx - 12, cy - 12, 2, 2, 0, c_white, 1);
-    if (sel == i) {                                    // corner ticks
-        draw_set_color(make_color_rgb(206, 214, 150));
-        draw_rectangle(cx - 15, cy - 15, cx + 15, cy + 15, true);
-    }
 }
 
 // ================= choose dog frame =================
@@ -67,6 +65,9 @@ var bounce = 0;
 if (!dead && !asleep && (fr <= 3))
     bounce = -((t div 30) mod 2) * 2;
 
+// growth stages: pup -> juvenile at 5y -> adult at 10y (bigger + red collar)
+var gs = age >= 10 ? 5 : (age >= 5 ? 4.5 : 4);
+
 // ================= per-state screen =================
 switch (state) {
 
@@ -75,24 +76,31 @@ case "food":
     // poop piles on the floor
     if (!dead) {
         if (anim == "flush") {
-            var fy = 152 + (45 - busy) * 0.2;          // sinks into the floor, stays inside the LCD
+            var fy = 128 + (45 - busy) * 0.25;         // sinks into the floor, stays inside the LCD
             draw_set_alpha(max(0, 1 - (45 - busy) / 45));
-            draw_sprite_ext(spr_poop, 0, 48, fy, 2, 2, 0, c_white, 1);
+            draw_sprite_ext(spr_poop, 0, 44, fy, 2, 2, 0, c_white, 1);
             draw_set_alpha(1);
         } else {
-            if (poop >= 1) draw_sprite_ext(spr_poop, 0, 48, 150, 2, 2, 0, c_white, 1);
-            if (poop >= 2) draw_sprite_ext(spr_poop, 0, 166, 150, 2, 2, 0, c_white, 1);
+            // piles sit at the floor beside the pup, clear of the icon rows
+            if (poop >= 1) draw_sprite_ext(spr_poop, 0, 44, 128, 2, 2, 0, c_white, 1);
+            if (poop >= 2) draw_sprite_ext(spr_poop, 0, 168, 128, 2, 2, 0, c_white, 1);
         }
     }
 
     // the pup itself (hidden while the food picker is up)
     if (state != "food") {
-        draw_sprite_ext(spr_dog, fr, pet_dx - 32, PET_Y - 64 + bounce, 4, 4, 0, c_white, 1);
+        var _dy = PET_Y - 16 * gs + bounce;
+        draw_sprite_ext(spr_dog, fr, pet_dx - 8 * gs, _dy, gs, gs, 0, c_white, 1);
+        if (age >= 5 && !dead && !asleep) {            // red collar from juvenile on
+            draw_set_color(make_color_rgb(215, 60, 70));
+            draw_rectangle(pet_dx - 6 * gs, _dy + 10 * gs,
+                           pet_dx + 6 * gs, _dy + 11 * gs, false);
+        }
 
         // sick sweat drop
         if (sick && !dead) {
             draw_set_color(make_color_rgb(90, 140, 220));
-            draw_circle(pet_dx + 26, PET_Y - 56 + (t div 10) mod 4, 2, false);
+            draw_circle(pet_dx + 6.5 * gs, _dy + 2 * gs + (t div 10) mod 4, 2, false);
         }
 
         // snores
@@ -101,6 +109,10 @@ case "food":
             draw_px_text("Z", pet_dx + 30, PET_Y - 80 - zo * 6, 2, make_color_rgb(90, 90, 120));
             draw_px_text("Z", pet_dx + 42, PET_Y - 92 - zo * 6, 1, make_color_rgb(120, 120, 150));
         }
+
+        // low energy — drowsy cue so you know it's bedtime
+        if (!dead && !asleep && energy <= 1 && (t div 30) mod 2 == 0)
+            draw_px_text("Z", pet_dx + 6 * gs, _dy - 8, 1, make_color_rgb(90, 90, 120));
     }
 
     // food picker overlay
@@ -120,32 +132,34 @@ case "food":
     break;
 
 case "game":
-    if (g_phase == 2) fr = g_win ? 2 : 4;
-    draw_sprite_ext(spr_dog, fr, pet_dx - 32, PET_Y - 64 + bounce, 4, 4, 0, c_white, 1);
-    switch (g_phase) {
-    case 0:                                            // pick a side
-        draw_px_text("?", PET_X - 2, 92, 2, make_color_rgb(52, 50, 60));
-        draw_sprite_ext(spr_arrow, 0, 56, 108, 2, 2, 0, c_white, 1);
-        draw_sprite_ext(spr_arrow, 1, 164, 108, 2, 2, 0, c_white, 1);
-        break;
-    case 1:                                            // reveal
-    case 2:
-        draw_sprite_ext(spr_arrow, g_dir, PET_X - 10, 88, 2, 2, 0, c_white, 1);
-        if (g_phase == 2) {
-            var rx = g_win ? PET_X + 26 : PET_X - 34;
-            draw_px_text(g_win ? "!" : "?", rx, 108, 2,
-                         make_color_rgb(52, 50, 60));
-        }
-        break;
+    // score pips on top
+    for (var i = 0; i < 5; i++) {
+        draw_set_alpha(i < g_score ? 1 : 0.25);
+        draw_sprite_ext(spr_ball, 0, 68 + i * 22, 50, 2, 2, 0, c_white, 1);
+    }
+    draw_set_alpha(1);
+
+    var lanes = [66, 120, 174];
+    var _dy2 = PET_Y - 16 * gs + bounce;
+    if (g_phase == 1) fr = g_win ? 2 : 4;
+    draw_sprite_ext(spr_dog, fr, lanes[g_dog] - 8 * gs, _dy2, gs, gs, 0, c_white, 1);
+
+    if (g_phase == 0) {                                // falling ball
+        draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 54 + g_by, 2, 2, 0, c_white, 1);
+    } else if (g_phase == 2) {                         // final result
+        draw_px_text(g_score >= 3 ? "WIN" : "TRY", PET_X - 18, 92, 2,
+                     make_color_rgb(52, 50, 60));
     }
     break;
 
 case "stat":
-    draw_sprite_ext(spr_food, 0, 50, 94, 2, 2, 0, c_white, 1);
-    draw_hearts(80, 96, hunger, 2);
-    draw_sprite_ext(spr_icons, 2, 52, 120, 2, 2, 0, c_white, 1);
-    draw_hearts(80, 122, happy, 2);
-    draw_px_text("AGE " + string(age), 50, 150, 2, make_color_rgb(52, 50, 60));
+    draw_sprite_ext(spr_food, 0, 50, 74, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 78, hunger, 2);
+    draw_sprite_ext(spr_icons, 2, 50, 98, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 102, happy, 2);
+    draw_sprite_ext(spr_icons, 1, 50, 122, 2, 2, 0, c_white, 1);
+    draw_hearts(80, 126, energy, 2);
+    draw_px_text("AGE " + string(age), 50, 152, 2, make_color_rgb(52, 50, 60));
     draw_px_text("WT " + string(weight) + "KG", 50, 168, 2, make_color_rgb(52, 50, 60));
     break;
 }
@@ -171,12 +185,6 @@ if (asleep && !dead) {
     draw_px_text("Z", PET_X + 30, 90 - ((t div 25) mod 3) * 5, 2,
                  make_color_rgb(140, 140, 170));
 }
-
-// ================= LCD glare =================
-draw_set_alpha(0.08);
-draw_set_color(c_white);
-draw_roundrect_ext(LCD_X + 2, LCD_Y + 2, LCD_X + 70, LCD_Y + 30, 8, 8, false);
-draw_set_alpha(1);
 
 // ================= physical buttons =================
 var bx = [60, 120, 180];
