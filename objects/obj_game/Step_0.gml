@@ -19,6 +19,12 @@ if (mouse_check_button_pressed(mb_left)) {
     if (point_in_circle(mouse_x, mouse_y, 180, BTN_Y, BTN_R + 4)) { _c = true; btn_c = 10; }
 }
 
+// browsers unlock audio only after a user gesture — kick the bgm on first input
+if (!bgm_on && (_a || _b || _c)) {
+    audio_play_sound(snd_bgm, 1, true);
+    bgm_on = true;
+}
+
 // ---------------- dead -> rebirth ----------------
 if (dead) {
     dead_t += sp;

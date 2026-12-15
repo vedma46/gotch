@@ -692,7 +692,7 @@ def write_yyp():
                                      "path": "rooms/Room1/Room1.yy"}}],
         "templateType": None,
         "TextureGroups": [{"$GMTextureGroup": "", "%Name": "Default",
-                           "autocrop": True, "border": 2, "compressFormat": "bz2",
+                           "autocrop": True, "border": 4, "compressFormat": "none",
                            "customOptions": "", "directory": "",
                            "groupParent": None, "isScaled": True,
                            "loadType": "default", "mipsToGenerate": 0,
