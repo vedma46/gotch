@@ -23,7 +23,7 @@
         <!-- Set the background colour of the document -->
         <style>
             body {
-                background: #0;
+                background: #000000;
                 color: #cccccc;
                 margin: 0px;
                 padding: 0px;
@@ -125,7 +125,7 @@
             function fitCanvas() {
                 var c = document.getElementById('canvas');
                 var aspect = 720 / 840;
-                var w = Math.min(window.innerWidth, window.innerHeight * aspect);
+                var w = Math.min(720, window.innerWidth, window.innerHeight * aspect);
                 c.style.width = w + 'px';
                 c.style.height = (w / aspect) + 'px';
             }
