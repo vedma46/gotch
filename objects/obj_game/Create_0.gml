@@ -33,7 +33,6 @@ g_dog    = 1;        // pup lane 0..2
 g_ball   = 0;        // current ball lane 0..2
 g_by     = 0;        // ball fall progress (px)
 b_t      = 0;        // step counter (pixel-stepped fall)
-g_round  = 0;        // ball number, 3 per game
 g_score  = 0;        // caught count
 g_phase  = 0;        // 0 falling, 1 land flash, 2 final result
 g_t      = 0;

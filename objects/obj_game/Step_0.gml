@@ -104,7 +104,7 @@ case "main":
             else {
                 state = "game"; g_phase = 0; g_t = 0;
                 g_dog = 1; g_ball = irandom(2); g_by = 0; b_t = 0;
-                g_round = 0; g_score = 0; mouth_t = 0;
+                g_score = 0; mouth_t = 0;
                 audio_play_sound(snd_confirm, 1, false);
             }
             break;
@@ -170,24 +170,24 @@ case "game":
         if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
         b_t++;
         if (b_t mod 4 == 0) g_by += 2;               // stepped pixel fall, ~3.2 s
-        if (g_by >= 64 && g_dog == g_ball) {         // caught at mouth level
+        if (g_by >= 54 && g_dog == g_ball) {         // caught at mouth level
             g_phase = 1; g_t = 0; g_score++; mouth_t = 25;
+            happy = min(4, happy + 1);               // +1 heart per catch
             audio_play_sound(snd_happy, 1, false);
-        } else if (g_by >= 72) {                     // missed — hits the floor
+        } else if (g_by >= 62) {                     // missed — -1 heart
             g_phase = 1; g_t = 0;
+            happy = max(0, happy - 1);
             audio_play_sound(snd_sad, 1, false);
         }
         break;
     case 1:                                          // catch/miss flash, next ball
         if (g_t >= 35) {
-            g_t = 0; g_round++;
-            if (g_round >= 3) {
-                g_phase = 2; g_t = 0;
-                if (g_score >= 2) happy = min(4, happy + 1);
-            } else { g_phase = 0; g_ball = irandom(2); g_by = 0; b_t = 0; }
+            g_t = 0;
+            if (happy >= 4 || happy <= 0) { g_phase = 2; g_t = 0; }
+            else { g_phase = 0; g_ball = irandom(2); g_by = 0; b_t = 0; }
         }
         break;
-    case 2:                                          // final score, back to main
+    case 2:                                          // done, back to main
         if (g_t >= 80) { state = "main"; }
         break;
     }
