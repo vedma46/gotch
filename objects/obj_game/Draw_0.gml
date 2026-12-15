@@ -149,11 +149,8 @@ case "game":
         draw_sprite_ext(spr_ball, 0, lanes[g_dog] + 2 * gs - 8,
                         _dy2 + 8.5 * gs - 8, 2, 2, 0, c_white, 1);
 
-    if (g_phase == 0) {                                // falling balls
-        for (var i = 0; i < 3; i++)
-            if (b_st[i] == 1)
-                draw_sprite_ext(spr_ball, 0, lanes[i] - 8, 54 + b_y[i],
-                                2, 2, 0, c_white, 1);
+    if (g_phase == 0) {                                // falling ball
+        draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 54 + g_by, 2, 2, 0, c_white, 1);
     } else if (g_phase == 2) {                         // final result
         draw_px_text(g_score >= 2 ? "WIN" : "TRY", PET_X - 18, 92, 2,
                      make_color_rgb(52, 50, 60));
