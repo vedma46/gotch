@@ -132,14 +132,12 @@ case "food":
     break;
 
 case "game":
-    // score pips on top
-    for (var i = 0; i < 3; i++) {
-        draw_set_alpha(i < g_score ? 1 : 0.25);
-        draw_sprite_ext(spr_ball, 0, 96 + i * 22, 50, 2, 2, 0, c_white, 1);
-    }
-    draw_set_alpha(1);
-
     var lanes = [80, 120, 160];                        // kept away from the LCD edges
+
+    // 3 balls always sit on top — the falling one drops out of its own icon
+    for (var i = 0; i < 3; i++)
+        draw_sprite_ext(spr_ball, 0, lanes[i] - 8, 52, 2, 2, 0, c_white, 1);
+
     var _dy2 = PET_Y - 16 * gs + bounce;
     if (mouth_t > 0) fr = 2;
     draw_sprite_ext(spr_dog, fr, lanes[g_dog] - 8 * gs, _dy2, gs, gs, 0, c_white, 1);
@@ -150,7 +148,7 @@ case "game":
                         _dy2 + 8.5 * gs - 8, 2, 2, 0, c_white, 1);
 
     if (g_phase == 0) {                                // falling ball
-        draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 54 + g_by, 2, 2, 0, c_white, 1);
+        draw_sprite_ext(spr_ball, 0, lanes[g_ball] - 8, 70 + g_by, 2, 2, 0, c_white, 1);
     } else if (g_phase == 2) {                         // final result
         draw_px_text(g_score >= 2 ? "WIN" : "TRY", PET_X - 18, 92, 2,
                      make_color_rgb(52, 50, 60));

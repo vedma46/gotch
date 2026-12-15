@@ -170,10 +170,10 @@ case "game":
         if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
         b_t++;
         if (b_t mod 4 == 0) g_by += 2;               // stepped pixel fall, ~3.2 s
-        if (g_by >= 80 && g_dog == g_ball) {         // caught at mouth level
+        if (g_by >= 64 && g_dog == g_ball) {         // caught at mouth level
             g_phase = 1; g_t = 0; g_score++; mouth_t = 25;
             audio_play_sound(snd_happy, 1, false);
-        } else if (g_by >= 96) {                     // missed — hits the floor
+        } else if (g_by >= 72) {                     // missed — hits the floor
             g_phase = 1; g_t = 0;
             audio_play_sound(snd_sad, 1, false);
         }
