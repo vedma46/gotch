@@ -167,7 +167,7 @@ case "game":
     case 0:                                          // ball falling — steer the pup
         if (_a) { g_dog = (g_dog + 2) mod 3; audio_play_sound(snd_move, 1, false); }
         if (_b) { g_dog = (g_dog + 1) mod 3; audio_play_sound(snd_move, 1, false); }
-        g_by += 2.4;
+        if (g_t mod 5 == 0) g_by += 2;               // stepped pixel fall, ~4 s
         if (g_by >= 96) {                            // ball reaches the floor
             g_phase = 1; g_t = 0;
             if (g_dog == g_ball) { g_score++; g_win = true;
