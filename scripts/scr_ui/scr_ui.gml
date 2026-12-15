@@ -25,7 +25,7 @@ function draw_px_text_slanted(_str, _x, _y, _s, _col, _sk) {
             ox + 4 * _s + _sk, _y,
             ox + 4 * _s,     _y + 7 * _s,
             ox,              _y + 7 * _s,
-            _col, 1);
+            _col, _col, _col, _col, 1);
         ox += 5 * _s;
     }
     return ox - _x;
