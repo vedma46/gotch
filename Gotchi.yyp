@@ -141,6 +141,18 @@
         },
         {
             "id": {
+                "name": "snd_ratchet",
+                "path": "sounds/snd_ratchet/snd_ratchet.yy"
+            }
+        },
+        {
+            "id": {
+                "name": "snd_bgm",
+                "path": "sounds/snd_bgm/snd_bgm.yy"
+            }
+        },
+        {
+            "id": {
                 "name": "scr_ui",
                 "path": "scripts/scr_ui/scr_ui.yy"
             }

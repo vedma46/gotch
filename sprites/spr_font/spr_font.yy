@@ -1,140 +1,901 @@
 {
-  "$GMSprite":"v2",
-  "%Name":"spr_font",
-  "bboxMode":0,
-  "bbox_bottom":6,
-  "bbox_left":0,
-  "bbox_right":3,
-  "bbox_top":0,
-  "collisionKind":1,
-  "collisionTolerance":0,
-  "DynamicTexturePage":false,
-  "edgeFiltering":false,
-  "For3D":false,
-  "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"800d4fc6-1b0d-483d-89ed-24751f2c83a4","name":"800d4fc6-1b0d-483d-89ed-24751f2c83a4","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"5ecccb24-75e9-4e34-99ed-d956f1079b67","name":"5ecccb24-75e9-4e34-99ed-d956f1079b67","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"34fb4f6c-f1be-4205-9b5d-a3b686e2f32f","name":"34fb4f6c-f1be-4205-9b5d-a3b686e2f32f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"3939f3c2-77d3-420a-a9ec-93df3fb0a043","name":"3939f3c2-77d3-420a-a9ec-93df3fb0a043","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"dc18e5cb-5837-402d-a4a0-2949b926eb62","name":"dc18e5cb-5837-402d-a4a0-2949b926eb62","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"fc95037d-0508-4a8f-8d74-2360b13fe6c9","name":"fc95037d-0508-4a8f-8d74-2360b13fe6c9","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"221f9510-6870-48b7-8b8b-c2e3432ea1f2","name":"221f9510-6870-48b7-8b8b-c2e3432ea1f2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"f2f54292-52aa-4653-9b8e-d9df4c4db969","name":"f2f54292-52aa-4653-9b8e-d9df4c4db969","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"a40530dd-9690-4c49-b156-c7a5abdb6d28","name":"a40530dd-9690-4c49-b156-c7a5abdb6d28","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"13a70aa0-d8ca-4fcf-86b9-51a1ce951cd2","name":"13a70aa0-d8ca-4fcf-86b9-51a1ce951cd2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"ff79060d-45ff-4fef-8dbe-06d1f67c8552","name":"ff79060d-45ff-4fef-8dbe-06d1f67c8552","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"a61a8534-17e8-41a2-b7dd-2f1d3177d074","name":"a61a8534-17e8-41a2-b7dd-2f1d3177d074","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"9f34cabe-ae05-4e58-b0d7-a431529f3d72","name":"9f34cabe-ae05-4e58-b0d7-a431529f3d72","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"999e92cd-c4c2-4f6a-8fe7-f3d401d1a30f","name":"999e92cd-c4c2-4f6a-8fe7-f3d401d1a30f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"6599e007-bca9-4ef8-8a3a-0e2ac3e95c2c","name":"6599e007-bca9-4ef8-8a3a-0e2ac3e95c2c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"ffc34c7f-74d4-4c13-975f-68d6ff8c8436","name":"ffc34c7f-74d4-4c13-975f-68d6ff8c8436","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"0f496567-57ce-4a76-931b-350c9639c736","name":"0f496567-57ce-4a76-931b-350c9639c736","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"77c235ee-192d-43a8-b693-7bfaf9f49c88","name":"77c235ee-192d-43a8-b693-7bfaf9f49c88","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"d96deee8-3b4c-4553-94fa-63c87e9121d2","name":"d96deee8-3b4c-4553-94fa-63c87e9121d2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"846c9cc7-3e50-4c4a-a131-66f8da0298f3","name":"846c9cc7-3e50-4c4a-a131-66f8da0298f3","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"6ce70205-685e-4b49-9b67-662b868ffce2","name":"6ce70205-685e-4b49-9b67-662b868ffce2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"21fce352-2913-4714-a759-7b6860c798ec","name":"21fce352-2913-4714-a759-7b6860c798ec","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"7b56cff7-874e-49cf-8755-d43771c5b444","name":"7b56cff7-874e-49cf-8755-d43771c5b444","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"0032e339-2128-476c-bd9f-eaa8419f5f45","name":"0032e339-2128-476c-bd9f-eaa8419f5f45","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"52db2dad-fe3e-40a8-8195-63dc123807bc","name":"52db2dad-fe3e-40a8-8195-63dc123807bc","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"2bf7c035-f64f-43a0-b17d-70545840f241","name":"2bf7c035-f64f-43a0-b17d-70545840f241","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"181e0365-5f4a-43d8-a766-f377b2b10423","name":"181e0365-5f4a-43d8-a766-f377b2b10423","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-  ],
-  "gridX":0,
-  "gridY":0,
-  "height":7,
-  "HTile":false,
-  "layers":[
-    {"$GMImageLayer":"","%Name":"b291b196-95f6-44ea-853b-5c7645e22623","blendMode":0,"displayName":"default","isLocked":false,"name":"b291b196-95f6-44ea-853b-5c7645e22623","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-  ],
-  "name":"spr_font",
-  "nineSlice":null,
-  "origin":0,
-  "parent":{
-    "name":"Gotchi",
-    "path":"Gotchi.yyp",
-  },
-  "preMultiplyAlpha":false,
-  "resourceType":"GMSprite",
-  "resourceVersion":"2.0",
-  "sequence":{
-    "$GMSequence":"v1",
-    "%Name":"spr_font",
-    "autoRecord":true,
-    "backdropHeight":768,
-    "backdropImageOpacity":0.5,
-    "backdropImagePath":"",
-    "backdropWidth":1366,
-    "backdropXOffset":0.0,
-    "backdropYOffset":0.0,
-    "events":{
-      "$KeyframeStore<MessageEventKeyframe>":"",
-      "Keyframes":[],
-      "resourceType":"KeyframeStore<MessageEventKeyframe>",
-      "resourceVersion":"2.0",
-    },
-    "eventStubScript":null,
-    "eventToFunction":{},
-    "length":27.0,
-    "lockOrigin":false,
-    "moments":{
-      "$KeyframeStore<MomentsEventKeyframe>":"",
-      "Keyframes":[],
-      "resourceType":"KeyframeStore<MomentsEventKeyframe>",
-      "resourceVersion":"2.0",
-    },
-    "name":"spr_font",
-    "playback":1,
-    "playbackSpeed":8.0,
-    "playbackSpeedType":0,
-    "resourceType":"GMSequence",
-    "resourceVersion":"2.0",
-    "showBackdrop":true,
-    "showBackdropImage":false,
-    "timeUnits":1,
-    "tracks":[
-      {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"800d4fc6-1b0d-483d-89ed-24751f2c83a4","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"1dccedb9-5d32-48c6-ae66-b1bd297639da","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"5ecccb24-75e9-4e34-99ed-d956f1079b67","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"673c4c7e-3563-4022-8fd6-70135e2c556f","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"34fb4f6c-f1be-4205-9b5d-a3b686e2f32f","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"6ee1924b-534e-4f29-b305-586fb5ef44e8","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"3939f3c2-77d3-420a-a9ec-93df3fb0a043","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"d79049fc-1315-4257-8ece-1e54d5bad375","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"dc18e5cb-5837-402d-a4a0-2949b926eb62","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"d93c07fe-44da-4d22-a19f-4e4ec5263d8d","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"fc95037d-0508-4a8f-8d74-2360b13fe6c9","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"87ddf280-a1d5-404a-9868-d1e923cea95a","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"221f9510-6870-48b7-8b8b-c2e3432ea1f2","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"d0ce6c8f-aaf2-41f8-bd28-bde2c89d0237","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"f2f54292-52aa-4653-9b8e-d9df4c4db969","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"9ef70274-f77e-447e-94ba-4d6324733d5a","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"a40530dd-9690-4c49-b156-c7a5abdb6d28","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"4a11dbdc-627b-4319-8d58-b8d8485ca07e","IsCreationKey":false,"Key":8.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"13a70aa0-d8ca-4fcf-86b9-51a1ce951cd2","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"7e5f37f9-226d-4d59-b821-42b6cacd613d","IsCreationKey":false,"Key":9.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"ff79060d-45ff-4fef-8dbe-06d1f67c8552","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"78e130ea-f1c5-4924-a6bc-7170556fa828","IsCreationKey":false,"Key":10.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"a61a8534-17e8-41a2-b7dd-2f1d3177d074","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"148cc51c-9c0b-4ec9-83a2-308645be3c8f","IsCreationKey":false,"Key":11.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"9f34cabe-ae05-4e58-b0d7-a431529f3d72","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"bf6b01e5-4d60-4e39-a33d-7ae705cf28b2","IsCreationKey":false,"Key":12.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"999e92cd-c4c2-4f6a-8fe7-f3d401d1a30f","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"289100aa-7a91-462f-b9ff-08c234114392","IsCreationKey":false,"Key":13.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"6599e007-bca9-4ef8-8a3a-0e2ac3e95c2c","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"e6e47ec8-ad3a-4feb-b2d3-e3aee8437745","IsCreationKey":false,"Key":14.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"ffc34c7f-74d4-4c13-975f-68d6ff8c8436","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"2237426f-f466-438a-9750-67194f1f4f7a","IsCreationKey":false,"Key":15.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"0f496567-57ce-4a76-931b-350c9639c736","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"1fdf0a5d-57ad-4a03-b279-e5009ec0392c","IsCreationKey":false,"Key":16.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"77c235ee-192d-43a8-b693-7bfaf9f49c88","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"4139bebe-5159-4ef6-ae82-a72830aa41f3","IsCreationKey":false,"Key":17.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"d96deee8-3b4c-4553-94fa-63c87e9121d2","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"5991cc93-63a4-462a-a0e3-af881d575b2d","IsCreationKey":false,"Key":18.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"846c9cc7-3e50-4c4a-a131-66f8da0298f3","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"04147fe0-99fa-4235-8663-414f053b362a","IsCreationKey":false,"Key":19.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"6ce70205-685e-4b49-9b67-662b868ffce2","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"91801c6b-6323-4d6b-ba36-6a54f1a28347","IsCreationKey":false,"Key":20.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"21fce352-2913-4714-a759-7b6860c798ec","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"e858d5e4-c796-4c19-a35d-be0e406b4154","IsCreationKey":false,"Key":21.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"7b56cff7-874e-49cf-8755-d43771c5b444","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"6017b251-fa1a-40c9-8a78-a93395ccc737","IsCreationKey":false,"Key":22.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"0032e339-2128-476c-bd9f-eaa8419f5f45","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"0d216280-4e25-467c-908c-5435953b7fc7","IsCreationKey":false,"Key":23.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"52db2dad-fe3e-40a8-8195-63dc123807bc","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"460f2084-a064-48ff-b513-85205dacd1d1","IsCreationKey":false,"Key":24.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"2bf7c035-f64f-43a0-b17d-70545840f241","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"a2094acc-ed36-4c72-9bde-eee3ee8d8435","IsCreationKey":false,"Key":25.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"181e0365-5f4a-43d8-a766-f377b2b10423","path":"sprites/spr_font/spr_font.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"40e56d4e-bb51-4a03-8f9b-281a98f065fa","IsCreationKey":false,"Key":26.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-          ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
+    "$GMSprite": "v2",
+    "%Name": "spr_font",
+    "bbox_bottom": 6,
+    "bbox_left": 0,
+    "bbox_right": 3,
+    "bbox_top": 0,
+    "bboxMode": 0,
+    "collisionKind": 1,
+    "collisionTolerance": 0,
+    "DynamicTexturePage": false,
+    "edgeFiltering": false,
+    "For3D": false,
+    "frames": [
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "b6b0537f-d6f9-48f1-9c09-84b81b4e1c20",
+            "name": "b6b0537f-d6f9-48f1-9c09-84b81b4e1c20",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "61ca3554-b6f9-4874-b585-c3fc7445c918",
+            "name": "61ca3554-b6f9-4874-b585-c3fc7445c918",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "ea38dcbf-a202-4577-86e4-0477cc4a40a6",
+            "name": "ea38dcbf-a202-4577-86e4-0477cc4a40a6",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "769c3da5-090c-4fe5-a49b-01fd1a1dd7ea",
+            "name": "769c3da5-090c-4fe5-a49b-01fd1a1dd7ea",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "9d60780f-0328-4a2e-8f3a-4f13f68e46c4",
+            "name": "9d60780f-0328-4a2e-8f3a-4f13f68e46c4",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "3b0e8f16-138e-4855-bbf3-85d69db10261",
+            "name": "3b0e8f16-138e-4855-bbf3-85d69db10261",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "c79cf152-0399-4a30-9f4a-d15d8c741cd7",
+            "name": "c79cf152-0399-4a30-9f4a-d15d8c741cd7",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "30f461f9-d1fc-4cfe-97ad-49a10c922a9f",
+            "name": "30f461f9-d1fc-4cfe-97ad-49a10c922a9f",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "d8f4b74b-15a4-44cf-bdc2-8b6699d9c31b",
+            "name": "d8f4b74b-15a4-44cf-bdc2-8b6699d9c31b",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "71a3e792-bfcc-4bcb-b1ac-4a4e12bcf82e",
+            "name": "71a3e792-bfcc-4bcb-b1ac-4a4e12bcf82e",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "97cf0b8e-94ac-462d-aa4b-09ffd1facea6",
+            "name": "97cf0b8e-94ac-462d-aa4b-09ffd1facea6",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "0e1598c0-45c7-4a3d-a8fd-c87871370d58",
+            "name": "0e1598c0-45c7-4a3d-a8fd-c87871370d58",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "308820b7-ce18-4785-bf44-9c0eecf11d08",
+            "name": "308820b7-ce18-4785-bf44-9c0eecf11d08",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "706086f5-3899-4fba-acdb-bb9b69eda4ed",
+            "name": "706086f5-3899-4fba-acdb-bb9b69eda4ed",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "0bc3879e-52b5-48da-8c05-3e642c9f609b",
+            "name": "0bc3879e-52b5-48da-8c05-3e642c9f609b",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "f3a55364-6bec-4789-9007-a55ab52bb0e4",
+            "name": "f3a55364-6bec-4789-9007-a55ab52bb0e4",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "187a20fe-cafe-43b5-ae83-bd93d1657783",
+            "name": "187a20fe-cafe-43b5-ae83-bd93d1657783",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "d81b06ad-768f-4c4b-8e93-bd37a437c93d",
+            "name": "d81b06ad-768f-4c4b-8e93-bd37a437c93d",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "44fd3c06-fde6-4cff-890d-91e09de91287",
+            "name": "44fd3c06-fde6-4cff-890d-91e09de91287",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "09ee3ca2-73e2-4ef3-b1a2-352dbc7b2e68",
+            "name": "09ee3ca2-73e2-4ef3-b1a2-352dbc7b2e68",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "f7114f93-61ab-4e7c-8a38-4d9587ca9e7c",
+            "name": "f7114f93-61ab-4e7c-8a38-4d9587ca9e7c",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "50947675-fbee-40f2-8bd3-0b2b746fa0dd",
+            "name": "50947675-fbee-40f2-8bd3-0b2b746fa0dd",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "6e064f36-fde7-4ea5-8c6d-8ebd9ac48201",
+            "name": "6e064f36-fde7-4ea5-8c6d-8ebd9ac48201",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "dd9f50c0-db24-442f-85a1-e3c8d85b021a",
+            "name": "dd9f50c0-db24-442f-85a1-e3c8d85b021a",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "2b8bc9ad-de71-46ed-b4cc-9412c445d8d0",
+            "name": "2b8bc9ad-de71-46ed-b4cc-9412c445d8d0",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "19982709-1298-4ac4-a2ef-e44d568a2f1a",
+            "name": "19982709-1298-4ac4-a2ef-e44d568a2f1a",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        },
+        {
+            "$GMSpriteFrame": "v1",
+            "%Name": "f44ddccc-7076-4475-a5e7-687e982c8764",
+            "name": "f44ddccc-7076-4475-a5e7-687e982c8764",
+            "resourceType": "GMSpriteFrame",
+            "resourceVersion": "2.0"
+        }
     ],
-    "visibleRange":null,
-    "volume":1.0,
-    "xorigin":0,
-    "yorigin":0,
-  },
-  "swatchColours":null,
-  "swfPrecision":0.5,
-  "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
-  },
-  "type":0,
-  "VTile":false,
-  "width":4,
+    "gridX": 0,
+    "gridY": 0,
+    "height": 7,
+    "HTile": false,
+    "layers": [
+        {
+            "$GMImageLayer": "",
+            "%Name": "6ed7808d-9bb3-4696-9b6e-9106e48409b5",
+            "blendMode": 0,
+            "displayName": "default",
+            "isLocked": false,
+            "name": "6ed7808d-9bb3-4696-9b6e-9106e48409b5",
+            "opacity": 100.0,
+            "resourceType": "GMImageLayer",
+            "resourceVersion": "2.0",
+            "visible": true
+        }
+    ],
+    "name": "spr_font",
+    "nineSlice": null,
+    "origin": 0,
+    "parent": {
+        "name": "Gotchi",
+        "path": "Gotchi.yyp"
+    },
+    "preMultiplyAlpha": false,
+    "resourceType": "GMSprite",
+    "resourceVersion": "2.0",
+    "sequence": {
+        "$GMSequence": "v1",
+        "%Name": "spr_font",
+        "autoRecord": true,
+        "backdropHeight": 768,
+        "backdropImageOpacity": 0.5,
+        "backdropImagePath": "",
+        "backdropWidth": 1366,
+        "backdropXOffset": 0.0,
+        "backdropYOffset": 0.0,
+        "events": {
+            "$KeyframeStore<MessageEventKeyframe>": "",
+            "Keyframes": [],
+            "resourceType": "KeyframeStore<MessageEventKeyframe>",
+            "resourceVersion": "2.0"
+        },
+        "eventStubScript": null,
+        "eventToFunction": {},
+        "length": 27.0,
+        "lockOrigin": false,
+        "moments": {
+            "$KeyframeStore<MomentsEventKeyframe>": "",
+            "Keyframes": [],
+            "resourceType": "KeyframeStore<MomentsEventKeyframe>",
+            "resourceVersion": "2.0"
+        },
+        "name": "spr_font",
+        "playback": 1,
+        "playbackSpeed": 8.0,
+        "playbackSpeedType": 0,
+        "resourceType": "GMSequence",
+        "resourceVersion": "2.0",
+        "showBackdrop": true,
+        "showBackdropImage": false,
+        "timeUnits": 1,
+        "tracks": [
+            {
+                "$GMSpriteFramesTrack": "",
+                "builtinName": 0,
+                "events": [],
+                "inheritsTrackColour": true,
+                "interpolation": 1,
+                "isCreationTrack": false,
+                "keyframes": {
+                    "$KeyframeStore<SpriteFrameKeyframe>": "",
+                    "Keyframes": [
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "b6b0537f-d6f9-48f1-9c09-84b81b4e1c20",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "59430f61-0bed-48cd-ae17-a666d8539945",
+                            "IsCreationKey": false,
+                            "Key": 0.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "61ca3554-b6f9-4874-b585-c3fc7445c918",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "2991c691-9a2d-469b-9156-2627889cbb7a",
+                            "IsCreationKey": false,
+                            "Key": 1.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "ea38dcbf-a202-4577-86e4-0477cc4a40a6",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "0d1c83f0-d43c-49da-84f7-4ef40762f958",
+                            "IsCreationKey": false,
+                            "Key": 2.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "769c3da5-090c-4fe5-a49b-01fd1a1dd7ea",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "f68a2843-3416-4e25-a3df-f1252b312aec",
+                            "IsCreationKey": false,
+                            "Key": 3.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "9d60780f-0328-4a2e-8f3a-4f13f68e46c4",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "0e129f83-adf4-4810-911b-257e6c57e060",
+                            "IsCreationKey": false,
+                            "Key": 4.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "3b0e8f16-138e-4855-bbf3-85d69db10261",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "0938987f-801a-4920-ba9e-1a46bdc95958",
+                            "IsCreationKey": false,
+                            "Key": 5.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "c79cf152-0399-4a30-9f4a-d15d8c741cd7",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "da959664-ef79-4555-bd7e-2fe33a20d2ba",
+                            "IsCreationKey": false,
+                            "Key": 6.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "30f461f9-d1fc-4cfe-97ad-49a10c922a9f",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "47c68ac7-760b-4129-b3fa-db8b2882b16c",
+                            "IsCreationKey": false,
+                            "Key": 7.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "d8f4b74b-15a4-44cf-bdc2-8b6699d9c31b",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "fc85a78c-d584-4182-ab78-8bf87f1f788b",
+                            "IsCreationKey": false,
+                            "Key": 8.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "71a3e792-bfcc-4bcb-b1ac-4a4e12bcf82e",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "4a9d9a33-2b8b-4378-ad23-1c6076a0f05c",
+                            "IsCreationKey": false,
+                            "Key": 9.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "97cf0b8e-94ac-462d-aa4b-09ffd1facea6",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "2e9b0376-3312-4112-9c9a-f700c6824809",
+                            "IsCreationKey": false,
+                            "Key": 10.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "0e1598c0-45c7-4a3d-a8fd-c87871370d58",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "1f312ff2-7109-440c-be41-d34a92d198c9",
+                            "IsCreationKey": false,
+                            "Key": 11.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "308820b7-ce18-4785-bf44-9c0eecf11d08",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "3bf4041a-74ac-42ef-9d6a-d3bf6113ac79",
+                            "IsCreationKey": false,
+                            "Key": 12.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "706086f5-3899-4fba-acdb-bb9b69eda4ed",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "187865a8-c930-4722-8ca7-f32eb4f24567",
+                            "IsCreationKey": false,
+                            "Key": 13.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "0bc3879e-52b5-48da-8c05-3e642c9f609b",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "86d0ad69-fef2-432b-bc51-ce90b808d93a",
+                            "IsCreationKey": false,
+                            "Key": 14.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "f3a55364-6bec-4789-9007-a55ab52bb0e4",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "8adba574-4b00-4505-9dc7-49cf289b59cb",
+                            "IsCreationKey": false,
+                            "Key": 15.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "187a20fe-cafe-43b5-ae83-bd93d1657783",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "75402de0-a956-4e92-aee1-610e2fb125c9",
+                            "IsCreationKey": false,
+                            "Key": 16.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "d81b06ad-768f-4c4b-8e93-bd37a437c93d",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "8295c12a-a4bc-4af7-aa01-6c811c76a42a",
+                            "IsCreationKey": false,
+                            "Key": 17.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "44fd3c06-fde6-4cff-890d-91e09de91287",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "8e775d61-880c-4abc-9ae6-61cf8d4cd25c",
+                            "IsCreationKey": false,
+                            "Key": 18.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "09ee3ca2-73e2-4ef3-b1a2-352dbc7b2e68",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "5c3769b8-f544-426f-a6c1-65345828e1c1",
+                            "IsCreationKey": false,
+                            "Key": 19.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "f7114f93-61ab-4e7c-8a38-4d9587ca9e7c",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "c39a1281-4231-4113-a45f-874579af5aee",
+                            "IsCreationKey": false,
+                            "Key": 20.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "50947675-fbee-40f2-8bd3-0b2b746fa0dd",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "5cb0683a-9e63-480b-8cfb-3c45a618cc9b",
+                            "IsCreationKey": false,
+                            "Key": 21.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "6e064f36-fde7-4ea5-8c6d-8ebd9ac48201",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "45f0480d-f510-4977-900a-95126b8fd94a",
+                            "IsCreationKey": false,
+                            "Key": 22.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "dd9f50c0-db24-442f-85a1-e3c8d85b021a",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "347956a6-eda7-4d03-a693-2de9eed1b49b",
+                            "IsCreationKey": false,
+                            "Key": 23.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "2b8bc9ad-de71-46ed-b4cc-9412c445d8d0",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "66f20c88-3b3a-43d3-a716-8351d1b5c447",
+                            "IsCreationKey": false,
+                            "Key": 24.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "19982709-1298-4ac4-a2ef-e44d568a2f1a",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "6de38120-5ee0-4bac-a336-7b2a61ebd71a",
+                            "IsCreationKey": false,
+                            "Key": 25.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        },
+                        {
+                            "$Keyframe<SpriteFrameKeyframe>": "",
+                            "Channels": {
+                                "0": {
+                                    "$SpriteFrameKeyframe": "",
+                                    "Id": {
+                                        "name": "f44ddccc-7076-4475-a5e7-687e982c8764",
+                                        "path": "sprites/spr_font/spr_font.yy"
+                                    },
+                                    "resourceType": "SpriteFrameKeyframe",
+                                    "resourceVersion": "2.0"
+                                }
+                            },
+                            "Disabled": false,
+                            "id": "81204cde-2d49-4322-a985-d9a3d28a0474",
+                            "IsCreationKey": false,
+                            "Key": 26.0,
+                            "Length": 1.0,
+                            "resourceType": "Keyframe<SpriteFrameKeyframe>",
+                            "resourceVersion": "2.0",
+                            "Stretch": false
+                        }
+                    ],
+                    "resourceType": "KeyframeStore<SpriteFrameKeyframe>",
+                    "resourceVersion": "2.0"
+                },
+                "modifiers": [],
+                "name": "frames",
+                "resourceType": "GMSpriteFramesTrack",
+                "resourceVersion": "2.0",
+                "spriteId": null,
+                "trackColour": 0,
+                "tracks": [],
+                "traits": 0
+            }
+        ],
+        "visibleRange": null,
+        "volume": 1.0,
+        "xorigin": 0,
+        "yorigin": 0
+    },
+    "swatchColours": null,
+    "swfPrecision": 0.5,
+    "textureGroupId": {
+        "name": "Default",
+        "path": "texturegroups/Default"
+    },
+    "type": 0,
+    "VTile": false,
+    "width": 4
 }

@@ -5,7 +5,7 @@ Run:  python tools/build_assets.py
 Creates sprites (pixel PNGs), sounds (synth WAVs) and all .yy / .yyp metadata.
 GML event files are NOT touched here - they are authored by hand.
 """
-import os, json, struct, zlib, wave, uuid, random
+import os, json, struct, zlib, wave, uuid, random, math
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
@@ -176,6 +176,115 @@ def synth_noise(path, dur, vol=0.25):
         env = (1.0 - i / n)
         prev = prev * 0.7 + (random.random() * 2 - 1) * 0.3
         out += struct.pack("<h", int(prev * 3 * env * vol * 32767))
+    w = wave.open(path, "wb")
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+    w.writeframes(bytes(out)); w.close()
+
+def synth_ratchet(path):
+    """Two quick metal ratchet teeth (watch-crown click)."""
+    out = bytearray()
+    for click in range(2):
+        n = int(RATE * 0.035)
+        ph = 0.0
+        for i in range(n):
+            tt = i / RATE
+            f = 1400 * (450 / 1400) ** (tt / 0.025)
+            ph += f / RATE
+            p = ph % 1.0
+            v = 4.0 * abs(p - 0.5) - 1.0          # triangle
+            g = 0.4 * (0.001 / 0.4) ** (tt / 0.03)
+            out += struct.pack("<h", int(v * g * 32767))
+        out += b"\x00\x00" * int(RATE * 0.02)     # tiny gap between teeth
+    w = wave.open(path, "wb")
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+    w.writeframes(bytes(out)); w.close()
+
+def synth_bgm(path):
+    """Port of the gg cloud-rap loop: 72 BPM, 32 sixteenth steps, F# minor.
+    Lead square + sine bells + triangle 808 + noise kick/clap/hats."""
+    tempo = 72.0
+    step = 60.0 / tempo / 4.0
+    n = int(RATE * 32 * step) + 8
+    buf = [0.0] * n
+    rng = random.Random(1234)
+
+    lead = [739.99, None, 830.61, None, 880.00, None, 739.99, None,
+            554.37, None, 659.25, 739.99, None, 880.00, 830.61, None,
+            739.99, None, 659.25, None, 554.37, None, 493.88, None,
+            440.00, 493.88, 554.37, None, 659.25, None, 554.37, None]
+    bells = [None, None, None, None, 1108.7, None, None, None,
+             None, None, None, None, None, None, 1318.5, 1479.9,
+             None, None, None, None, 1108.7, None, None, None,
+             None, None, 987.77, None, None, None, None, None]
+    bass = [46.25, None, None, 46.25, None, None, None, None,
+            None, None, 46.25, None, None, None, 58.27, None,
+            36.71, None, None, 36.71, None, None, None, None,
+            41.20, None, None, 41.20, None, 55.00, None, None]
+    clap = [0]*8 + [1] + [0]*15 + [1] + [0]*7
+    kick = [1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,0,0,
+            1,0,0,0, 1,0,0,0, 0,0,1,0, 0,1,0,0]
+    hat  = [1,1,1,1, 1,1,1,2, 1,1,1,1, 1,2,2,2,
+            1,1,1,1, 1,1,1,1, 1,1,1,2, 2,2,1,1]
+
+    def _env(i0, dur, g0, g1):
+        return lambda tt: g0 * ((g1 / g0) ** min(1.0, tt / dur))
+
+    def add_tone(freq_fn, i0, dur, g0, g1, wave):
+        i1 = min(n, i0 + int(RATE * dur) + 8)
+        g = _env(i0, dur, g0, g1)
+        ph = 0.0; lp = 0.0
+        for i in range(i0, i1):
+            tt = (i - i0) / RATE
+            ph += freq_fn(tt) / RATE
+            p = ph % 1.0
+            if wave == "sq":
+                v = 1.0 if p < 0.5 else -1.0
+                lp += 0.10 * (v - lp); v = lp       # soft lowpass
+            elif wave == "tri":
+                v = 4.0 * abs(p - 0.5) - 1.0
+            else:
+                v = math.sin(2 * math.pi * ph)
+            buf[i] += v * g(tt)
+
+    def add_noise(i0, dur, g0, g1, hp_f, lp_f):
+        i1 = min(n, i0 + int(RATE * dur) + 8)
+        g = _env(i0, dur, g0, g1)
+        a_lp = 1.0 - math.exp(-2 * math.pi * lp_f / RATE)
+        a_hp = math.exp(-2 * math.pi * hp_f / RATE)
+        lps = 0.0; py = 0.0; px = 0.0
+        for i in range(i0, i1):
+            x = rng.uniform(-1, 1)
+            lps += a_lp * (x - lps)                  # lowpass
+            y = a_hp * (py + lps - px); px = lps; py = y   # highpass
+            buf[i] += y * g((i - i0) / RATE)
+
+    for s in range(32):
+        i0 = int(RATE * s * step)
+        h = hat[s]
+        if h == 1:
+            add_noise(i0, step * 0.4, 0.12, 0.001, 6000, 10500)
+        elif h == 2:
+            add_noise(i0, step * 0.25, 0.08, 0.001, 7000, 10800)
+            add_noise(i0 + int(RATE * step * 0.5), step * 0.25, 0.08, 0.001,
+                      7000, 10800)
+        if kick[s]:
+            add_tone(lambda tt: 140 * (38 / 140) ** (tt / 0.08),
+                     i0, 0.13, 0.32, 0.001, "sin")
+        if clap[s]:
+            add_noise(i0, 0.13, 0.25, 0.001, 800, 4000)
+        if bass[s]:
+            f0 = bass[s]
+            add_tone(lambda tt: f0 * 1.6 * ((1 / 1.6) ** (tt / 0.04)),
+                     i0, step * 3.5, 0.24, 0.001, "tri")
+        if lead[s]:
+            add_tone(lambda tt, f=lead[s]: f, i0, step * 1.8, 0.08, 0.001, "sq")
+        if bells[s]:
+            add_tone(lambda tt, f=bells[s]: f, i0, step * 1.4, 0.09, 0.0001, "sin")
+
+    mix = 0.35 * 0.75                                # bgmGain * masterGain
+    out = bytearray()
+    for v in buf:
+        out += struct.pack("<h", int(max(-1, min(1, v * mix)) * 32767))
     w = wave.open(path, "wb")
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
     w.writeframes(bytes(out)); w.close()
@@ -666,6 +775,8 @@ def main():
     make_sound("snd_sleep",  lambda p: synth(p, [(880, 0.15), (660, 0.25)]))
     make_sound("snd_death",  lambda p: synth(p, [(880, 0.15), (660, 0.15), (440, 0.15), (220, 0.5)]))
     make_sound("snd_born",   lambda p: synth(p, [(660, 0.08), (880, 0.08), (1100, 0.08), (1320, 0.16)]))
+    make_sound("snd_ratchet", synth_ratchet)
+    make_sound("snd_bgm",     synth_bgm)
 
     write_object()
     write_script()
@@ -697,6 +808,8 @@ RESOURCES = [
     ("snd_sleep", "sounds/snd_sleep/snd_sleep.yy"),
     ("snd_death", "sounds/snd_death/snd_death.yy"),
     ("snd_born", "sounds/snd_born/snd_born.yy"),
+    ("snd_ratchet", "sounds/snd_ratchet/snd_ratchet.yy"),
+    ("snd_bgm", "sounds/snd_bgm/snd_bgm.yy"),
     ("scr_ui", "scripts/scr_ui/scr_ui.yy"),
     ("obj_game", "objects/obj_game/obj_game.yy"),
     ("Room1", "rooms/Room1/Room1.yy"),
@@ -822,9 +935,9 @@ def write_room():
             "PhysicsWorldPixToMetres": 0.1},
         "resourceType": "GMRoom", "resourceVersion": "2.0",
         "roomSettings": {"Height": 280, "inheritRoomSettings": False,
-                         "persistent": False, "Width": 240},
+                         "persistent": False, "Width": 256},
         "sequenceId": None,
-        "views": [_view(240, 280, 720, 840, True)] + [_view() for _ in range(7)],
+        "views": [_view(256, 280, 768, 840, True)] + [_view() for _ in range(7)],
         "viewSettings": {"clearDisplayBuffer": True, "clearViewBackground": False,
                          "enableViews": True, "inheritViewSettings": False},
         "volume": 1.0}
