@@ -5,7 +5,7 @@ Run:  python tools/build_assets.py
 Creates sprites (pixel PNGs), sounds (synth WAVs) and all .yy / .yyp metadata.
 GML event files are NOT touched here - they are authored by hand.
 """
-import os, json, struct, zlib, wave, uuid, random, math
+import os, json, shutil, struct, zlib, wave, uuid, random, math
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
@@ -13,6 +13,11 @@ PROJECT_NAME = "Gotchi"
 
 def guid():
     return str(uuid.uuid4())
+
+def sguid(*parts):
+    """Deterministic GUID — same inputs produce the same id every run,
+    so regenerated files overwrite themselves instead of piling up."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "gotchi:" + ":".join(str(p) for p in parts)))
 
 def ensure(p):
     os.makedirs(p, exist_ok=True)
@@ -69,12 +74,20 @@ def save_json(path, obj):
 def make_sprite(name, frames_grid, palette, w, h):
     sdir = os.path.join(ROOT, "sprites", name)
     ensure(sdir)
+    # wipe stale generated art so old runs can't leave orphan PNGs behind
+    for f in os.listdir(sdir):
+        p = os.path.join(sdir, f)
+        if f.endswith(".png") and os.path.isfile(p):
+            os.remove(p)
+    lroot = os.path.join(sdir, "layers")
+    if os.path.isdir(lroot):
+        shutil.rmtree(lroot)
     frame_guids = []
-    layer_guid = guid()
+    layer_guid = sguid(name, "layer")
     ldir = os.path.join(sdir, "layers", layer_guid)
     ensure(ldir)
-    for grid in frames_grid:
-        fg = guid()
+    for i, grid in enumerate(frames_grid):
+        fg = sguid(name, "frame", i)
         frame_guids.append(fg)
         gw, gh, px = grid_to_pixels(grid, palette)
         assert gw == w and gh == h, f"{name}: {gw}x{gh} != {w}x{h}"
@@ -92,7 +105,7 @@ def make_sprite(name, frames_grid, palette, w, h):
                                "Id": {"name": g, "path": f"sprites/{name}/{name}.yy"},
                                "resourceType": "SpriteFrameKeyframe",
                                "resourceVersion": "2.0"}},
-            "Disabled": False, "id": guid(), "IsCreationKey": False,
+            "Disabled": False, "id": sguid(name, "kf", i), "IsCreationKey": False,
             "Key": float(i), "Length": 1.0,
             "resourceType": "Keyframe<SpriteFrameKeyframe>",
             "resourceVersion": "2.0", "Stretch": False})
@@ -344,6 +357,206 @@ dog_dead   = _toy("weewweew", "wwwwddww",
 DOG_FRAMES = [dog_idle1, dog_idle2, dog_happy1, dog_happy2,
               dog_sad, dog_eat1, dog_eat2, dog_sleep, dog_sick, dog_dead]
 # frame indices: 0,1 idle | 2,3 happy | 4 sad | 5,6 eat | 7 sleep | 8 sick | 9 dead
+DOG_FRAME_NAMES = ["idle1", "idle2", "happy1", "happy2", "sad",
+                   "eat1", "eat2", "sleep", "sick", "dead"]
+
+# ---- the original white dog, kept as reference art (NOT a game resource).
+# Dumped to art/spr_dog_white/ for hand-editing outside GameMaker.
+WHITE_DOG = {
+    'o': (58, 40, 30, 255),      # outline
+    'w': (255, 242, 210, 255),   # fur
+    'b': (168, 108, 58, 255),    # brown patch
+    'd': (40, 28, 26, 255),      # mouth dark
+    'e': (30, 26, 30, 255),      # eye
+    'p': (235, 110, 130, 255),   # tongue pink
+    'n': (30, 25, 30, 255),      # nose
+    'y': (250, 215, 90, 255),    # halo
+    'c': (245, 250, 255, 255),   # wing white
+}
+
+wdog_idle1 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_idle2 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwdwwwwdwwbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwddwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_happy1 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwddddddwwbbo",
+"obbwwwppppwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_happy2 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwddddwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_sad = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwwwwnnwwwwbbo",
+"obbdwwwwwwwwdbbo",
+".bbdwwwwwwwwdbb.",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_eat1 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwddddddddwbbo",
+"obbwdppppppdwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_eat2 = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwewwwwewwbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwddwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_sleep = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbweewwwweewbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_sick = [
+"................",
+"....oooooooo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbwewewwewewbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwwwwwwppbo",
+".bbwwwwwwwwwppb.",
+"obbwwwwwwwwwwbbo",
+".bbwwwwwwwwwwbb.",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+wdog_dead = [
+".....oyyyyo.....",
+"....oyyyyyyo....",
+"..oowwwwwwwwoo..",
+".owwwwwwwwwwwwo.",
+"obbwwwwwwwwwwbbo",
+"obbwwwwwwwwwwbbo",
+"obbweewwwweewbbo",
+"obbwwwwnnwwwwbbo",
+"obbwwwwddwwwwbbo",
+"ccbwwwwwwwwwwbcc",
+".ccwwwwwwwwwwcc.",
+"..ccwwwwwwwwcc..",
+".owwwwwwwwwwwwo.",
+"..owwo..owwo....",
+"................",
+"................",
+]
+WHITE_DOG_FRAMES = [wdog_idle1, wdog_idle2, wdog_happy1, wdog_happy2,
+                    wdog_sad, wdog_eat1, wdog_eat2, wdog_sleep,
+                    wdog_sick, wdog_dead]
 
 # ---- poop 14x12
 POOP = {'o': (58, 40, 30, 255), 'p': (122, 78, 42, 255), 'h': (186, 140, 92, 255)}
@@ -608,6 +821,21 @@ assert all(c in FONT for c in FCHARS)
 FONT_FRAMES = [FONT[c] for c in FCHARS]
 
 # ================================================================ build
+def dump_reference_art():
+    """Render both dog variants to art/ with readable file names —
+    reference sheets for hand-editing. These are NOT game resources."""
+    for folder_name, frames, palette in (
+            ("spr_dog_white", WHITE_DOG_FRAMES, WHITE_DOG),
+            ("spr_dog_red", DOG_FRAMES, DOG)):
+        adir = os.path.join(ROOT, "art", folder_name)
+        if os.path.isdir(adir):
+            shutil.rmtree(adir)
+        ensure(adir)
+        for i, grid in enumerate(frames):
+            gw, gh, px = grid_to_pixels(grid, palette)
+            write_png(os.path.join(adir, f"{i:02d}_{DOG_FRAME_NAMES[i]}.png"),
+                      gw, gh, px)
+
 def main():
     make_sprite("spr_dog", DOG_FRAMES, DOG, 16, 16)
     make_sprite("spr_poop", [poop1], POOP, 14, 12)
@@ -632,6 +860,8 @@ def main():
     make_sound("snd_death",  lambda p: synth(p, [(880, 0.15), (660, 0.15), (440, 0.15), (220, 0.5)]))
     make_sound("snd_born",   lambda p: synth(p, [(660, 0.08), (880, 0.08), (1100, 0.08), (1320, 0.16)]))
     make_sound("snd_bgm",     synth_bgm)
+
+    dump_reference_art()
 
     write_object()
     write_script()
@@ -735,7 +965,7 @@ def write_script():
           "resourceType": "GMScript", "resourceVersion": "2.0"}
     save_json(os.path.join(ROOT, "scripts", "scr_ui", "scr_ui.yy"), yy)
 
-INST = "inst_" + uuid.uuid4().hex[:12]
+INST = "inst_" + uuid.uuid5(uuid.NAMESPACE_URL, "gotchi:room:inst").hex[:12]
 
 def _view(wv=1366, hv=768, wp=1366, hp=768, vis=False):
     return {"hborder": 32, "hport": hp, "hspeed": -1, "hview": hv,
@@ -804,11 +1034,11 @@ def write_options():
         "option_allow_instance_change": True,
         "option_audio_error_behaviour": False,
         "option_draw_colour": 255,
-        "option_gameid": guid(),
+        "option_gameid": sguid("opt", "gameid"),
         "option_legacy_primitive_drawing": False,
         "option_remove_unused_assets": False,
         "option_author": "", "option_collision_compatibility": False,
-        "option_copy_on_write_enabled": False, "option_gameguid": guid(),
+        "option_copy_on_write_enabled": False, "option_gameguid": sguid("opt", "gameguid"),
         "option_game_speed": 60, "option_legacy_json_parsing": True,
         "option_legacy_number_conversion": False,
         "option_legacy_other_behaviour": False,

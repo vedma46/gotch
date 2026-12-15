@@ -1,203 +1,54 @@
 {
-    "$GMProject": "v1",
-    "%Name": "Gotchi",
-    "AudioGroups": [
-        {
-            "$GMAudioGroup": "v1",
-            "%Name": "audiogroup_default",
-            "exportDir": "",
-            "name": "audiogroup_default",
-            "resourceType": "GMAudioGroup",
-            "resourceVersion": "2.0",
-            "targets": -1
-        }
-    ],
-    "configs": {
-        "children": [],
-        "name": "Default"
-    },
-    "defaultScriptType": 0,
-    "Folders": [],
-    "ForcedPrefabProjectReferences": [],
-    "IncludedFiles": [],
-    "isEcma": false,
-    "LibraryEmitters": [],
-    "MetaData": {},
-    "name": "Gotchi",
-    "resources": [
-        {
-            "id": {
-                "name": "spr_dog",
-                "path": "sprites/spr_dog/spr_dog.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_poop",
-                "path": "sprites/spr_poop/spr_poop.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_food",
-                "path": "sprites/spr_food/spr_food.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_icons",
-                "path": "sprites/spr_icons/spr_icons.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_heart",
-                "path": "sprites/spr_heart/spr_heart.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_arrow",
-                "path": "sprites/spr_arrow/spr_arrow.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_ball",
-                "path": "sprites/spr_ball/spr_ball.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "spr_font",
-                "path": "sprites/spr_font/spr_font.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_move",
-                "path": "sounds/snd_move/snd_move.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_confirm",
-                "path": "sounds/snd_confirm/snd_confirm.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_cancel",
-                "path": "sounds/snd_cancel/snd_cancel.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_call",
-                "path": "sounds/snd_call/snd_call.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_eat",
-                "path": "sounds/snd_eat/snd_eat.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_happy",
-                "path": "sounds/snd_happy/snd_happy.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_sad",
-                "path": "sounds/snd_sad/snd_sad.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_sick",
-                "path": "sounds/snd_sick/snd_sick.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_flush",
-                "path": "sounds/snd_flush/snd_flush.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_sleep",
-                "path": "sounds/snd_sleep/snd_sleep.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_death",
-                "path": "sounds/snd_death/snd_death.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_born",
-                "path": "sounds/snd_born/snd_born.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "snd_bgm",
-                "path": "sounds/snd_bgm/snd_bgm.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "scr_ui",
-                "path": "scripts/scr_ui/scr_ui.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "obj_game",
-                "path": "objects/obj_game/obj_game.yy"
-            }
-        },
-        {
-            "id": {
-                "name": "Room1",
-                "path": "rooms/Room1/Room1.yy"
-            }
-        }
-    ],
-    "resourceType": "GMProject",
-    "resourceVersion": "2.0",
-    "RoomOrderNodes": [
-        {
-            "roomId": {
-                "name": "Room1",
-                "path": "rooms/Room1/Room1.yy"
-            }
-        }
-    ],
-    "templateType": null,
-    "TextureGroups": [
-        {
-            "$GMTextureGroup": "",
-            "%Name": "Default",
-            "autocrop": true,
-            "border": 4,
-            "compressFormat": "none",
-            "customOptions": "",
-            "directory": "",
-            "groupParent": null,
-            "isScaled": false,
-            "loadType": "default",
-            "mipsToGenerate": 0,
-            "name": "Default",
-            "resourceType": "GMTextureGroup",
-            "resourceVersion": "2.0",
-            "targets": -1
-        }
-    ]
+  "$GMProject":"v1",
+  "%Name":"Gotchi",
+  "AudioGroups":[
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+  "configs":{
+    "children":[],
+    "name":"Default",
+  },
+  "defaultScriptType":0,
+  "Folders":[],
+  "ForcedPrefabProjectReferences":[],
+  "IncludedFiles":[],
+  "isEcma":false,
+  "LibraryEmitters":[],
+  "MetaData":{},
+  "name":"Gotchi",
+  "resources":[
+    {"id":{"name":"obj_game","path":"objects/obj_game/obj_game.yy",},},
+    {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"id":{"name":"scr_ui","path":"scripts/scr_ui/scr_ui.yy",},},
+    {"id":{"name":"snd_bgm","path":"sounds/snd_bgm/snd_bgm.yy",},},
+    {"id":{"name":"snd_born","path":"sounds/snd_born/snd_born.yy",},},
+    {"id":{"name":"snd_call","path":"sounds/snd_call/snd_call.yy",},},
+    {"id":{"name":"snd_cancel","path":"sounds/snd_cancel/snd_cancel.yy",},},
+    {"id":{"name":"snd_confirm","path":"sounds/snd_confirm/snd_confirm.yy",},},
+    {"id":{"name":"snd_death","path":"sounds/snd_death/snd_death.yy",},},
+    {"id":{"name":"snd_eat","path":"sounds/snd_eat/snd_eat.yy",},},
+    {"id":{"name":"snd_flush","path":"sounds/snd_flush/snd_flush.yy",},},
+    {"id":{"name":"snd_happy","path":"sounds/snd_happy/snd_happy.yy",},},
+    {"id":{"name":"snd_move","path":"sounds/snd_move/snd_move.yy",},},
+    {"id":{"name":"snd_sad","path":"sounds/snd_sad/snd_sad.yy",},},
+    {"id":{"name":"snd_sick","path":"sounds/snd_sick/snd_sick.yy",},},
+    {"id":{"name":"snd_sleep","path":"sounds/snd_sleep/snd_sleep.yy",},},
+    {"id":{"name":"spr_arrow","path":"sprites/spr_arrow/spr_arrow.yy",},},
+    {"id":{"name":"spr_ball","path":"sprites/spr_ball/spr_ball.yy",},},
+    {"id":{"name":"spr_dog","path":"sprites/spr_dog/spr_dog.yy",},},
+    {"id":{"name":"spr_font","path":"sprites/spr_font/spr_font.yy",},},
+    {"id":{"name":"spr_food","path":"sprites/spr_food/spr_food.yy",},},
+    {"id":{"name":"spr_heart","path":"sprites/spr_heart/spr_heart.yy",},},
+    {"id":{"name":"spr_icons","path":"sprites/spr_icons/spr_icons.yy",},},
+    {"id":{"name":"spr_poop","path":"sprites/spr_poop/spr_poop.yy",},},
+  ],
+  "resourceType":"GMProject",
+  "resourceVersion":"2.0",
+  "RoomOrderNodes":[
+    {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+  ],
+  "templateType":null,
+  "TextureGroups":[
+    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":4,"compressFormat":"none","customOptions":"","directory":"","groupParent":null,"isScaled":false,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
+  ],
 }
