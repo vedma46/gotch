@@ -425,18 +425,18 @@ icon_light = [  # bulb
 "............",
 "............",
 ]
-icon_play = [   # star
+icon_play = [   # ball
 "............",
-".....oo.....",
-"....oyyo....",
-"....oyyyo...",
-"..oyyyyyyo..",
-".oyyyyyyyyo.",
-"..oyyyyyyo..",
-"...oyyyyo...",
-"..oyy.oyyo..",
-".oyyo..oyyo.",
-".oo......oo.",
+"...oooooo...",
+"..owwwwwwo..",
+".owbbwwbbwo.",
+".owwwwwwwwo.",
+".obwwwwwwbo.",
+".owwwwwwwwo.",
+".owbbwwbbwo.",
+"..owwwwwwo..",
+"...oooooo...",
+"............",
 "............",
 ]
 icon_med = [    # capsule
@@ -481,18 +481,18 @@ icon_stat = [   # bar chart
 "............",
 "............",
 ]
-icon_disc = [   # petting hand
+icon_disc = [   # smiley
 "............",
-"..o..o..o...",
-".owo.ow.owo.",
-".owo.ow.owo.",
-".owowowowwo.",
+"...oooooo...",
+"..owwwwwwo..",
+".owdwwwdwo..",
 ".owwwwwwwwo.",
-"..owwwwwwo..",
-"..owwwwwwo..",
+".owwwwwwwwo.",
+".owdwwwwdwo.",
+"..owdddwo...",
 "...owwwwo...",
-"...owwwo....",
-"....ooo.....",
+"....oooo....",
+"............",
 "............",
 ]
 icon_attn = [   # !

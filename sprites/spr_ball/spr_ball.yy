@@ -14,8 +14,8 @@
     "frames": [
         {
             "$GMSpriteFrame": "v1",
-            "%Name": "3ec631c7-369f-4bc8-a1e2-02f32a63bec0",
-            "name": "3ec631c7-369f-4bc8-a1e2-02f32a63bec0",
+            "%Name": "c9e30115-dfe5-40f7-87ed-79d09bb369f6",
+            "name": "c9e30115-dfe5-40f7-87ed-79d09bb369f6",
             "resourceType": "GMSpriteFrame",
             "resourceVersion": "2.0"
         }
@@ -27,11 +27,11 @@
     "layers": [
         {
             "$GMImageLayer": "",
-            "%Name": "ccb79ac4-76f9-4f82-97a6-ac70d2d5dca3",
+            "%Name": "b1f4d1f6-0ffd-40c4-a4a1-f50431a5dc7a",
             "blendMode": 0,
             "displayName": "default",
             "isLocked": false,
-            "name": "ccb79ac4-76f9-4f82-97a6-ac70d2d5dca3",
+            "name": "b1f4d1f6-0ffd-40c4-a4a1-f50431a5dc7a",
             "opacity": 100.0,
             "resourceType": "GMImageLayer",
             "resourceVersion": "2.0",
@@ -100,7 +100,7 @@
                                 "0": {
                                     "$SpriteFrameKeyframe": "",
                                     "Id": {
-                                        "name": "3ec631c7-369f-4bc8-a1e2-02f32a63bec0",
+                                        "name": "c9e30115-dfe5-40f7-87ed-79d09bb369f6",
                                         "path": "sprites/spr_ball/spr_ball.yy"
                                     },
                                     "resourceType": "SpriteFrameKeyframe",
@@ -108,7 +108,7 @@
                                 }
                             },
                             "Disabled": false,
-                            "id": "02b711f2-5b8d-445e-b80c-67d8974f265b",
+                            "id": "95038d81-35f8-4118-af8a-46846bc00d57",
                             "IsCreationKey": false,
                             "Key": 0.0,
                             "Length": 1.0,
